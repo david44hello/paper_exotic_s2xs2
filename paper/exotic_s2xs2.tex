@@ -1,0 +1,864 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{mathrsfs,array}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=2em
+\raggedbottom
+\hypersetup{
+  pdftitle={The 4D Product of Two 2-Spheres Has Infinitely Many Non-Splitting Exotic Smooth Structures},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\TB}{\operatorname{TB}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\vac}{\mathrm{vac}}
+\newcommand{\un}{\mathrm{un}}
+\newcommand{\lifted}{\mathrm{lifted}}
+\newcommand{\sm}{\mathrm{sm}}
+\newcommand{\pin}{\mathrm{pin}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\ini}{\mathrm{ini}}
+\newcommand{\clv}{\mathrm{clv}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\cab}{\mathrm{cab}}
+\newcommand{\knot}{\mathrm{knot}}
+\newcommand{\Heeg}{\mathrm{Heeg}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\sep}{\mathrm{sep}}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\KhR}{\mathrm{KhR}}
+\newcommand{\Int}{\operatorname{int}}
+
+\title[Non-Splitting Exotic Smooth Structures on the 4D Product of Two 2-Spheres]{The 4D Product of Two 2-Spheres Has Infinitely Many Non-Splitting Exotic Smooth Structures}
+\author{Dave Goel}
+\subjclass[2020]{Primary 57R55; Secondary 57K41, 57K18, 57K40}
+\keywords{exotic smooth structures, four-manifolds, Khovanov skein lasagna modules, non-splitting smoothings, branched covers}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25640638}{December 25, 2026, 21:00 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/NHHRQ.RHBSD}{mathpreprints.org/NHHRQ.RHBSD}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+For every integer $d \ge 2$, we construct countably infinitely many pairwise nondiffeomorphic closed oriented smooth $4$-manifolds homeomorphic to $\#^{d-1}(S^2 \times S^2)$---in particular, for $d=2$, countably infinitely many exotic smooth structures on $S^2 \times S^2$---that remain pairwise nondiffeomorphic even after forgetting orientations, and none of which splits off even a single smooth $S^2 \times S^2$ connected summand. Every manifold $X^{(d)}$ in our family is built by cyclically cross-wiring one of the two knot bars across $d$ copies of the knot-bar $4$-manifold architecture of~\cite{X}, merging the $d$ cap-$0$ polygons into a single $4d$-sided polygon capped by a nullhomologous torus $\widetilde{C_0}$ (yielding, for identical knot pairs, the $d$-fold cyclic branched cover $\Sigma_d(X_1, C_0)$ of a knot-bar homotopy $4$-sphere $X_1$ of~\cite{X} branched along its cap-$0$ core torus $C_0$).
+
+We prove that the ordinary rational $\mathfrak{gl}_2$ Khovanov skein lasagna module $\cS_0^2(X^{(d)}; \emptyset, 0)_{(0,0)}$ in homology class $0 \in H_2(X^{(d)}; \Z)$ and bidegree $(0,0)$ is infinite-dimensional, with linearly independent classes given by $j \ge 0$ oppositely oriented parallel pairs of $\widetilde{C_0}$. By the vanishing theorem $\cS_0^2(S^2 \times S^2) = 0$ of Sullivan--Zhang and Ren--Willis together with the connected-sum K\"unneth formula of Manolescu--Neithalath, it follows that $X^{(d)} \not\cong_{\mathrm{diff}} (S^2 \times S^2) \# N$ for every closed oriented smooth $4$-manifold $N$ (in particular, $X^{(d)}$ is not obtained from $\#^{d-1}(S^2 \times S^2)$ by connected sum with any exotic $4$-sphere), and moreover no homology class $\alpha \in H_2(X^{(d)};\Z)$ with $\alpha \cdot \alpha > 0$ is represented by a smoothly embedded $2$-sphere. To separate infinitely many smooth structures for each fixed $d \ge 2$, we construct an explicit smoothly embedded $(S^2 \times S^2)^\circ$ inside the untwisted manifold $X^{(d)}_*$, deduce direct vanishing of the puncture vacuum over $\F_\ell$ for almost all primes $\ell$, and transfer this vanishing across $4d$ Heegaard Dehn twists ($2$ surgery circles on each of the $2d$ knot-exterior Heegaard surfaces) to contradict the characteristic-zero color-collision bound of the charge torsion group $\Gamma^{(d)}_{\tors} \cong (\Z/2)^{4d+1}$ together with the $\ell$-primary Galois-orbit lower bound inherited from the cyclotomic degree $(p-1)/2$ of donor knot characters over $\Q$.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/NHHRQ.RHBSD}{mathpreprints.org/NHHRQ.RHBSD} and \href{https://github.com/david44hello/paper_exotic_s2xs2/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-25, 21:00 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25640638}{doi:10.5281/zenodo.25640638} (latest \href{https://doi.org/10.5281/zenodo.25640637}{25640637}) \textperiodcentered{} \href{https://github.com/david44hello/paper_exotic_s2xs2/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+By Freedman's topological classification of simply connected closed $4$-manifolds~\cite{Fre82}, a closed oriented smooth spin $4$-manifold $X$ with $\pi_1(X)=1$, Euler characteristic $\chi(X)=2d$ ($d \ge 2$), and signature $\sigma(X)=0$ is homeomorphic to $\#^{d-1}(S^2 \times S^2)$. While Wall's stabilization theorem~\cite{Wall64} implies that any two smoothings of $\#^{d-1}(S^2 \times S^2)$ become diffeomorphic after taking connected sum with sufficiently many copies of $S^2 \times S^2$, the existence of exotic smooth structures on $S^2 \times S^2$ itself---and more generally on $\#^{d-1}(S^2 \times S^2)$ with small $b_2^+ = b_2^- = d-1$---has been a central open problem in four-dimensional topology (cf.~\cite[\S4]{Kir97}). Classical Seiberg--Witten and Donaldson invariants vanish on connected sums of manifolds with $b_2^+ \ge 1$ and, despite chamber-dependent successes on other $b_2^+ = 1$ manifolds such as Dolgachev surfaces, have not yielded exotic smooth structures on $S^2 \times S^2$ or small-rank $\#^{d-1}(S^2 \times S^2)$. Even after the recent construction of exotic homotopy $4$-spheres~\cite{X}, forming connected sums $(S^2 \times S^2) \# \Sigma$ does not yield an exotic $S^2 \times S^2$ detectable by ordinary Khovanov skein lasagna modules, because $\cS_0^2(S^2 \times S^2) = 0$~\cite{SZ24,RW24} kills the entire tensor product $\cS_0^2((S^2 \times S^2) \# \Sigma)$.
+
+In this paper, we bypass connected sums entirely and construct \emph{non-splitting} exotic smooth structures on $\#^{d-1}(S^2 \times S^2)$ for every integer $d \ge 2$, detected directly by the ordinary rational $\mathfrak{gl}_2$ Khovanov skein lasagna module $\cS_0^2(-;\emptyset,0)$ of Morrison--Walker--Wedrich~\cite{MWW22}. None of these manifolds splits off a standard smooth $S^2 \times S^2$ summand (for $d \ge 3$, this is strictly weaker than smooth irreducibility, as it does not rule out a connected sum of two exotic summands).
+
+\begin{maintheorem}[Exoticness, infinite-dimensional skein lasagna module, and non-splitting]\label{thm:A}
+For every integer $d \ge 2$, there exist closed oriented smooth spin $4$-manifolds $X^{(d)}$ homeomorphic to $\#^{d-1}(S^2 \times S^2)$ (for $d=2$, homeomorphic to $S^2 \times S^2$) containing a normally framed nullhomologous embedded torus $\widetilde{C_0} \subset X^{(d)}$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The empty filling together with $j \ge 1$ oppositely oriented parallel pairs of $\widetilde{C_0}$ represent linearly independent classes in the ordinary rational $\mathfrak{gl}_2$ Khovanov skein lasagna module in homology class $0 \in H_2(X^{(d)};\Z)$ and bidegree $(0,0)$. In particular,
+\[
+\dim_{\Q} \cS_0^2\bigl(X^{(d)}; \emptyset, 0\bigr)_{(0,0)} = \infty.
+\]
+\item $X^{(d)}$ is exotic ($X^{(d)} \not\cong_{\mathrm{diff}} \#^{d-1}(S^2 \times S^2)$) and does not split off even a single smooth $S^2 \times S^2$ summand: there is no closed oriented smooth $4$-manifold $N$ such that
+\[
+X^{(d)} \cong_{\mathrm{diff}} (S^2 \times S^2) \# N.
+\]
+In particular, $X^{(d)}$ is not diffeomorphic to $(\#^{d-1}(S^2 \times S^2)) \# \Sigma$ for any smooth homotopy $4$-sphere $\Sigma$.
+\item For no oriented knot $K \subset S^3$ and framing $n \ge -\TB(-K)$ does the $n$-framed $2$-handlebody knot trace $X_n(K)$ admit an orientation-preserving smooth embedding into $X^{(d)}$ (here $-K$ denotes the mirror image of $K$, and $\TB(-K)$ its maximal Thurston--Bennequin number in the standard contact $S^3$, as in~\cite{RW24}). In particular, no homology class $\alpha \in H_2(X^{(d)}; \Z)$ with $\alpha \cdot \alpha > 0$ is represented by a smoothly embedded $2$-sphere, and no smoothly embedded $0$-framed $2$-sphere in $X^{(d)}$ admits a smoothly embedded dual $2$-sphere meeting it transversely in a single point.
+\end{enumerate}
+Moreover, for each $d \ge 2$, one may take $X^{(d)}$ to be the $d$-fold cyclic branched cover $\Sigma_d(X_1, C_0)$ of a knot-bar homotopy $4$-sphere $X_1$ of~\cite{X} branched along its cap-$0$ core torus $C_0$, or more generally a cross-wired manifold with $2d$ distinct satellite prime parameters.
+\end{maintheorem}
+
+Varying the $2d$ satellite prime parameters along a Dirichlet progression with $\ell$-adic valuations tending to infinity yields countably infinitely many distinct non-splitting smoothings for every $d \ge 2$, even up to unoriented diffeomorphism (and since there are at most countably many compact smooth $4$-manifolds up to diffeomorphism, the total number of smoothings of $\#^{d-1}(S^2 \times S^2)$ is countably infinite).
+
+\begin{maintheorem}[Countably infinitely many non-splitting smoothings]\label{thm:B}
+For every integer $d \ge 2$, there exist countably infinitely many closed oriented smooth $4$-manifolds $\{M^{(d)}_m\}_{m \ge 1}$, each homeomorphic to $\#^{d-1}(S^2 \times S^2)$ (for $d=2$, homeomorphic to $S^2 \times S^2$), such that:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $M^{(d)}_m$ and $M^{(d)}_{m'}$ are nondiffeomorphic for all $m \ne m'$, even after forgetting orientations; and
+\item every $M^{(d)}_m$ satisfies all conclusions of Theorem~\ref{thm:A}---in particular, no $M^{(d)}_m$ splits off a smooth $S^2 \times S^2$ summand or contains a smoothly embedded $2$-sphere of positive self-intersection.
+\end{enumerate}
+\end{maintheorem}
+
+\subsection*{Dependencies and overview of the proof}
+Our construction builds directly on the derived gluing and sweep-operator formalism of~\cite{F}, the knot-bar $4$-manifold architecture and annular $\PGL_2$-arc calculation of~\cite{X}, and the color-collision and mod-$\ell$ Heegaard-twist transfer method of~\cite{M}, combined with the skein lasagna vanishing theorems of Sullivan--Zhang~\cite{SZ24} and Ren--Willis~\cite{RW24} and the connected-sum K\"unneth theorem of Manolescu--Neithalath~\cite{MN22}. We work throughout in the signed framed $\mathfrak{gl}_2$ theory of~\cite{F,X,M} and assume all results established in those papers as inputs.
+
+Adapting the homotopy-sphere machinery of~\cite{X,M} to simply connected manifolds with $H_2(X^{(d)};\Z) \cong \Z^{2d-2} \ne 0$ introduces four genuine geometric and algebraic obstructions, each of which is resolved cleanly:
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Cross-wired topology and spin structures (Section~\ref{sec:topology}).} Taking $d$ copies $O_1, \dots, O_d$ of the core $O$ of~\cite{X}, keeping bars $1_r 2_r, 4_r 5_r, 6_r 7_r$ internal to copy $r$, and cyclically cross-wiring bar $03$ into $0_r 3_{r+1}$ ($r \in \Z/d\Z$) merges the $d$ cap-$0$ circuits into one $4d$-sided polygon $0_*$ with monodromy $(+I)^d = +I$ (Lemma~\ref{lem:circuits}). We prove $\pi_1(W^{(d)}) \cong F_{3d+1}$ freely generated by the $3d+1$ cap meridians, $\pi_1(X^{(d)}) = 1$, $\chi = 2d$, and vanishing of all cap-core and knot-exterior classes in $H_2(X^{(d)};\Z)$ (Theorem~\ref{thm:pi1}). Signature $\sigma = 0$ follows from the Atiyah--Singer $G$-signature theorem on $X^{(d)}_* = \Sigma_d(X_*, C_0)$ together with Novikov additivity along $T^3 = \partial(S^1 \times E(K))$; the spin condition $w_2 = 0$ holds for both odd and even $d$ (using the unique nonzero twist class in $H^1(X^{(d)}_* \setminus \Int(\nu \widetilde{C_0});\Z/2) \cong \Z/2$ when $d$ is even) and extends across arbitrary knot replacements (Theorem~\ref{thm:freedman}).
+
+\item \emph{The positive matching chart $M_+^{(d)}$ and seam-volume eigenvalues (Sections~\ref{sec:matching}--\ref{sec:detection}).} The $d$ cross-wired external commutator traces satisfy $e_{0_r 3_{r+1}}^2 = t_{0_*} = x^2$, splitting the matched character variety into $2^{d-1}$ clopen sign components. Each copy $Y_r = \partial O_r$ carries a seam-volume involution $u^{(r)}_j$, and we show that $u^{(r)}_j = e_{0_r 3_{r+1}} e_{0_{r-1} 3_r} / t_{0_*}$ (Theorem~\ref{thm:polygon}(4)). Pinning on the \emph{positive matching chart} $M_+^{(d)}$ (inside the positive external sign sector $\{e_{0_1 3_2} = \dots = e_{0_d 3_1} = x\}$, cut out scheme-theoretically by inverting the authorized joint outer-surface sums $e_{0_r 3_{r+1}} + e_{0_1 3_2}$ for $2 \le r \le d$ together with the triple-product sign tests of~\cite[Lemma~10.1]{X}) forces $u^{(r)}_j = +1$ for all $r = 1, \dots, d$, matching the all-plus sector of $k_{O_1} \otimes \dots \otimes k_{O_d}$. Although all $d$ quadratic discriminants $\Delta_r(x)$ share the branch point $x=2$, their second branch points $\alpha_r^-$ are pairwise distinct for generic distinct primes, so Kummer theory still establishes global geometric integrality of $M_+^{(d),\sm}$ (Proposition~\ref{prop:Mplus}(2a)); for identical primes ($\Sigma_d(X_1, C_0)$), $d-1$ explicit linear exterior tests isolate the smooth diagonal sheet (Proposition~\ref{prop:Mplus}(2b)). Full Jacobian rank $9d$ in $12d+1$ variables makes the matching ring $A(X^{(d)})$ a discrete Koszul domain (Lemma~\ref{lem:koszul}), and the multi-filling sewing induction of~\cite[Prop.~14.2]{X} applies without assuming tensor factorization of $N_f(X^{(d)})$ to prove linear independence of $\{t_{0_*}^j\}_{j \ge 0}$ and the closed horizontal profile theorem with $\Omega = \{\pm 1\}^d$ (Theorems~\ref{thm:sewing}--\ref{thm:detection}).
+
+\item \emph{Ordinary skein lasagna compatibility and non-splitting (Section~\ref{sec:nonsplitting}).} Because $H^1(X^{(d)};\Z) = 0$ and $4$-ball lift extensions are contractible, every ordinary $\alpha=0$ skein lasagna filling lifts uniquely up to homotopy, giving a well-defined evaluation map $\cS_0^2(X^{(d)};\emptyset,0)_{(0,0)} \otimes \C \to H^{0,0} V(X^{(d)})$ for each decomposition, intertwined by equivalences under change of decomposition (Proposition~\ref{prop:ev}), and matching the mirrored-movie grading conventions of~\cite{MWW22,SZ24,RW24} together with the signed ball-evaluation identification of~\cite[\S2.2, p.~27]{F}. Theorem~\ref{thm:A} then follows immediately from Theorem~\ref{thm:detection}, \cite[Cor.~1.2]{SZ24}, \cite[Thm.~1.4]{RW24}, and~\cite[Thm.~1.4]{MN22}.
+
+\item \emph{Direct vacuum vanishing on $X^{(d)}_*$ and mod-$\ell$ separation (Sections~\ref{sec:plumbing} and~\ref{sec:infinitely}).} Because $b_2(X^{(d)}_*) = 2d-2 > 0$, the untwisted double determinant formula~\cite[Theorems~6.1 \& 6.9]{F} does not apply. Instead, we construct two explicit smoothly embedded $0$-framed $2$-spheres $S_1, S_2 \subset X^{(d)}_*$ meeting transversely in one point (Theorem~\ref{thm:plumbing}), yielding a smooth embedding $(S^2 \times S^2)^\circ \hookrightarrow (X^{(d)}_*)^\circ$. By~\cite{SZ24,RW24} and denominator clearing over $\Lambda = \Z[1/b_0]$, the puncture vacuum itself vanishes outright over $\F_\ell$ for almost all primes $\ell$ (Lemma~\ref{lem:vac-vanish}). Furthermore, homological triviality of all knot exteriors forces the Mayer--Vietoris map $H_2(X^\circ;\Z) \to H_1(Y_{\Heeg};\Z)$ to vanish identically (Lemma~\ref{lem:decoupling}), so the packet restriction and transfer square of~\cite[\S7]{M} kill the all-inactive donor class $z_{\mathbf{p}_n}$ directly in $H^{0,0} P(X^{(d)}_{\mathbf{p}_n})_{\F_\ell}$ without needing the puncture boundary operator $b$ or filling-ball operation $\beta$ (Proposition~\ref{prop:modl-vanish}). Comparing with the color-collision integrality bound of~\cite[Lemma~5.1]{M} using the exact charge torsion order $N_{\tors}(d) = |\Gamma^{(d)}_{\tors}| = 2^{4d+1}$ (Proposition~\ref{prop:charges}) and choosing $\ell > 2^{4d+1}$ forces oriented separation (Theorem~\ref{thm:oriented-sep}), from which unoriented separation and countability follow cleanly (Theorem~\ref{thm:B-proof}).
+\end{enumerate}
+
+\section{Cross-Wired Knot-Bar Manifolds, Topology, and the Untwisted Plumbing}\label{sec:topology}
+
+\subsection{The cross-wired knot-bar construction}
+
+Recall from~\cite[\S\S2.1--2.2]{X} the corner-filled four-holed sphere bundle $O$ over a pair of pants with connected boundary $Y = \partial O$. The $3$-manifold $Y$ decomposes into eight Seifert-fibered pieces---six trivial circle bundles $S^1 \times \Sigma_{0,3}$ (seams $0,1,2,3,4,5$) and two cable seams over an annulus with one order-$2$ cone point (seams $6,7$)---meeting along eleven interface tori (slots). We retain the exact leg labels, regular fibers $x_i$, auxiliary midpoint slopes $x_8 = (x_1+x_3)/2$, $x_9 = (x_2+x_3)/2$, and relative Euler numbers $e_i$ of~\cite[Table~1, p.~13]{X}.
+
+For any knot $K \subset S^3$, let $H(K) = (P_0 \times I) \cup_{\partial_o P_0 \times I} E(K)$ be the genus-$2$-boundary exterior of two zero-framed parallel strands of a long knot for $K$ constructed in~\cite[\S2.4, eq.~(2.6)]{X} (where $P_0$ is a pair of pants with outer cuff $\partial_o P_0$), whose boundary $\partial H(K)$ splits into two attaching pairs of pants and three match annuli: two self-match annuli with cores the strand meridians $a,b$, and one external match annulus with core $\gamma_{\ext} = [a, \lambda^{\pm 1}]$. The corresponding \emph{knot bar} is $S^1 \times H(K)$, with fiberwise boundary shears realizing the match identifications
+\begin{equation}\label{eq:match-rule}
+x_i \longmapsto \varepsilon x_j, \qquad x_p \longmapsto \varepsilon (m x_j - x_q)
+\end{equation}
+of~\cite[eq.~(2.2) \& Table~2, p.~13]{X} (with sign $\varepsilon \in \{\pm 1\}$ and twist integer $m \in \Z$).
+
+\begin{definition}[Cross-wired knot-bar $4$-manifolds $X^{(d)}(\mathbf{K})$]\label{def:Xd}
+Fix an integer $d \ge 2$ and an ordered $2d$-tuple of knots $\mathbf{K} = (K_0^{(1)}, K_1^{(1)}; \dots; K_0^{(d)}, K_1^{(d)})$ in $S^3$, with cyclic copy index $r \in \Z/d\Z = \{1, \dots, d\}$. Take $d$ disjoint oriented copies $(O_r, Y_r = \partial O_r)$ of $(O,Y)$, denoting the eight seams of $Y_r$ by $i_r$ ($0 \le i \le 7$), their regular fibers by $x_{i_r}$ ($0 \le i \le 7$), and the four auxiliary/leg slopes of~\cite[Table~1]{X} by $x_{i_r}$ ($8 \le i \le 11$). Attach $4d$ bars to $\bigsqcup_{r=1}^d O_r$ along their attaching seams, leaving collars of all $11d$ slots exposed:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Untouched internal bars (within each copy $O_r$):}
+\begin{itemize}
+\item knot bar $1_r 2_r := S^1 \times H(K_1^{(r)})$ attached to seams $1_r, 2_r \subset Y_r$ with the markings of~\cite[Table~2]{X} for bar $12$;
+\item product bar $4_r 5_r := S^1 \times \Sigma_{1,1} \times I$ attached to seams $4_r, 5_r \subset Y_r$ with the markings of bar $45$;
+\item cable bar $6_r 7_r$ attached to seams $6_r, 7_r \subset Y_r$ with the markings of bar $67$.
+\end{itemize}
+\item \emph{Cyclically cross-wired knot bars (between copies $O_r$ and $O_{r+1}$):} for each $r \in \Z/d\Z$, attach the knot bar $0_r 3_{r+1} := S^1 \times H(K_0^{(r)})$ from seam $0_r \subset Y_r$ to seam $3_{r+1} \subset Y_{r+1}$ using the exact fiber and section identifications~\eqref{eq:match-rule} of~\cite[Table~2]{X} for bar $03$:
+\begin{itemize}
+\item self-match $0_{r,s}$: $0_r : 3_r, 6_r$ ($m=2$, $\varepsilon = +1$),
+\item self-match $3_{r+1,s}$: $3_{r+1} : 8_{r+1}, 9_{r+1}$ ($m=1$, $\varepsilon = +1$),
+\item external match $0_r$: $0_r : 5_r \sim 3_{r+1} : 0_{r+1}$ ($m=1$, $\varepsilon = +1$).
+\end{itemize}
+\end{enumerate}
+Denote the resulting compact oriented smooth $4$-manifold with boundary by $W^{(d)}(\mathbf{K})$. All bar attachments reverse the induced boundary orientation on their attaching seams, as in~\cite[\S2.2]{X}.
+\end{definition}
+
+\begin{lemma}[Boundary circuits and trivializations of $\partial W^{(d)}(\mathbf{K})$]\label{lem:circuits}
+Set $T(m) := \left(\begin{smallmatrix} 0 & -1 \\ 1 & m \end{smallmatrix}\right)$ (the inverse of the matrix convention in~\cite[p.~14]{X}; the resulting block product is unchanged). The boundary $\partial W^{(d)}(\mathbf{K})$ consists of exactly $3d+1$ connected components, each a trivial $T^2$-bundle over $S^1$:
+\begin{itemize}
+\item for each $r \in \{1, \dots, d\}$, three untouched polygons $1_r, 2_r, 3_r$ having the exact circuits, transitions, and twists of polygons $1,2,3$ in~\cite[eq.~(2.3)]{X}, each with monodromy $+I$;
+\item one merged $4d$-sided polygon $0_*$ with cyclic list of $4d$ slots and transitions
+\begin{equation}\label{eq:merged-circuit}
+0_1 3_1 \xrightarrow{0_{1,s}} 0_1 6_1 \xrightarrow{6_1} 5_1 7_1 \xrightarrow{5_{1,s}} 0_1 5_1 \xrightarrow{0_1} 0_2 3_2 \xrightarrow{0_{2,s}} \cdots \xrightarrow{5_{d,s}} 0_d 5_d \xrightarrow{0_d} 0_1 3_1,
+\end{equation}
+whose $d$ four-transition blocks each carry the exact signs and twists of polygon $0$ in~\cite[eq.~(2.3)]{X} and have transition matrix $-(T(2)T(1))^2 = +I$ from $(x_{0_r}, x_{3_r})$ on $0_r|3_r$ to $(x_{0_{r+1}}, x_{3_{r+1}})$ on $0_{r+1}|3_{r+1}$, hence total monodromy $(+I)^d = +I$ and product trivialization $T^2_{0_*} \times S^1$ (with meridian $m_{0_*}$) given by the $d$-fold cyclic lift of the product trivialization of polygon $0$ in~\cite[\S2.2, p.~15]{X}.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Under the cross-wiring $0_r 3_r \mapsto 0_r 3_{r+1}$, every self-match $0_{r,s}$ remains on $Y_r$ and every self-match $3_{r+1,s}$ remains on $Y_{r+1}$; hence polygons $1_r, 2_r, 3_r$ stay completely internal to copy $r$ with return map $+I$. On the remaining $4d$ slots, traversing the $r$-th block uses transitions $(0_{r,s}, 6_r, 5_{r,s}, 0_r)$ with signs $(+,-,+,+)$ and twists $(2,1,2,1)$. Applying~\eqref{eq:match-rule} explicitly to the basis $(x_{0_r}, x_{3_r})$ on slot $0_r|3_r$ yields:
+\begin{equation}\label{eq:block-monodromy}
+\begin{aligned}
+0_r|3_r \xrightarrow{0_{r,s}} 0_r|6_r:\quad & x_{0_r} \mapsto x_{0_r}, & x_{3_r} &\mapsto 2 x_{0_r} - x_{6_r}, \\
+0_r|6_r \xrightarrow{6_r} 5_r|7_r:\quad & x_{0_r} \mapsto x_{5_r} - x_{7_r}, & x_{3_r} &\mapsto 2 x_{5_r} - x_{7_r}, \\
+5_r|7_r \xrightarrow{5_{r,s}} 0_r|5_r:\quad & x_{0_r} \mapsto x_{0_r} - x_{5_r}, & x_{3_r} &\mapsto x_{0_r}, \\
+0_r|5_r \xrightarrow{0_r} 0_{r+1}|3_{r+1}:\quad & x_{0_r} \mapsto x_{0_{r+1}}, & x_{3_r} &\mapsto x_{3_{r+1}}.
+\end{aligned}
+\end{equation}
+Thus every $4$-slot block identifies $(x_{0_r}, x_{3_r})$ on $0_r|3_r$ with $(x_{0_{r+1}}, x_{3_{r+1}})$ on $0_{r+1}|3_{r+1}$ by $+I$, so the closed circuit $0_*$ has total monodromy $(+I)^d = +I$. Fixing product coordinates on every strip via the end-collar isotopies of~\cite[\S2.2, p.~15]{X} gives a product trivialization
+\[
+\partial W^{(d)}(\mathbf{K}) = (T_{0_*}^2 \times S^1) \sqcup \bigsqcup_{r=1}^d \bigsqcup_{j=1}^3 (T_{j_r}^2 \times S^1),
+\]
+with distinguished meridians $m_{0_*}, m_{1_r}, m_{2_r}, m_{3_r} = \{*\} \times S^1$.
+\end{proof}
+
+We define the closed oriented smooth $4$-manifold $X^{(d)}(\mathbf{K})$ by capping all $3d+1$ boundary components along these product trivializations:
+\begin{equation}\label{eq:Xd-decomp}
+X^{(d)}(\mathbf{K}) := W^{(d)}(\mathbf{K}) \cup_{\partial W^{(d)}} \Biggl( (T_{0_*}^2 \times D^2) \sqcup \bigsqcup_{r=1}^d \bigsqcup_{j=1}^3 (T_{j_r}^2 \times D^2) \Biggr) = \Biggl(\bigsqcup_{r=1}^d O_r\Biggr) \cup_{Y^{(d)}} Z^{(d)},
+\end{equation}
+where $Y^{(d)} := \bigsqcup_{r=1}^d Y_r$ and $Z^{(d)}$ is the union of all $4d$ bars, $11d$ slot collars, and $3d+1$ polygon caps. Denote the core torus of the merged cap $0_*$ by $\widetilde{C_0} := T_{0_*}^2 \times \{0\} \subset X^{(d)}(\mathbf{K})$ with its product normal framing, and the remaining cap cores by $C_{j_r} := T_{j_r}^2 \times \{0\}$. Write $X^{(d)}_* := X^{(d)}(U,U;\dots;U,U)$ for the \emph{untwisted} manifold where every knot is the unknot $U$.
+
+\begin{remark}[Cyclic branched cover]\label{rem:branched}
+When all $d$ copies carry the same knot pair $(K_0, K_1)$, the cyclic shift $r \mapsto r+1 \pmod{d}$ acts smoothly on $W^{(d)}$ as a free $\Z/d\Z$-covering $W^{(d)} \to W(K_0, K_1)$ that is trivial over the three boundary components $1, 2, 3$ of $W(K_0, K_1)$ (lifting to the $3d$ caps $1_r, 2_r, 3_r$) and acts by $z \mapsto e^{2\pi i/d} z$ on the $S^1$-factor of $\partial(T_{0_*}^2 \times D^2)$. Extending radially across $D^2$ identifies $X^{(d)}(K_0,K_1;\dots;K_0,K_1)$ diffeomorphically with the $d$-fold cyclic branched cover $\Sigma_d(X(K_0, K_1), C_0)$ of the knot-bar homotopy $4$-sphere $X(K_0, K_1)$ of~\cite{X} branched along its cap-$0$ core torus $C_0$. In particular, $X^{(d)}_* \cong_{\mathrm{diff}} \Sigma_d(X_*, C_0)$.
+\end{remark}
+
+\subsection{Complete topological classification}
+
+\begin{theorem}[Fundamental group, homology, and nullhomologous caps and exteriors]\label{thm:pi1}
+For every integer $d \ge 2$ and every $2d$-tuple of knots $\mathbf{K} = (K_0^{(1)}, K_1^{(1)}; \dots; K_0^{(d)}, K_1^{(d)})$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\pi_1(W^{(d)}(\mathbf{K}))$ is a free group of rank $3d+1$, freely generated by suitable basings of the $3d+1$ cap meridians $\{m_{0_*}, m_{1_r}, m_{2_r}, m_{3_r}\}_{r=1}^d$, and for every cap index $j \in \{0_*\} \cup \{1_r, 2_r, 3_r\}_{r=1}^d$ the boundary torus fiber $\pi_1(T_j^2)$ maps trivially into $\pi_1(W^{(d)}(\mathbf{K}))$.
+\item $X^{(d)}(\mathbf{K})$ is simply connected ($\pi_1(X^{(d)}(\mathbf{K})) = 1$), has Euler characteristic $\chi(X^{(d)}(\mathbf{K})) = 2d$, and satisfies $H_2(X^{(d)}(\mathbf{K}); \Z) \cong \Z^{2d-2}$.
+\item Writing $C_{0_*} := \widetilde{C_0}$ and $\nu C_j := T_j^2 \times D^2$ for each cap $j \in \{0_*\} \cup \{1_r, 2_r, 3_r\}_{r=1}^d$, we have $\pi_1(X^{(d)}(\mathbf{K}) \setminus \Int(\nu C_j)) \cong \Z\langle m_j \rangle$, and every cap core is nullhomologous:
+\begin{equation}\label{eq:caps-zero}
+[\widetilde{C_0}] = 0 \quad \text{and} \quad [C_{s_r}] = 0 \quad \text{in } H_2(X^{(d)}(\mathbf{K}); \Z) \qquad (1 \le s \le 3,\; 1 \le r \le d).
+\end{equation}
+\item For every one of the $2d$ knot-exterior regions $N_{r,a} := S^1 \times E(K_a^{(r)}) \subset X^{(d)}(\mathbf{K})$ ($1 \le r \le d$, $a \in \{0,1\}$), the inclusion-induced map
+\[
+H_2(N_{r,a}; \Z) \longrightarrow H_2(X^{(d)}(\mathbf{K}); \Z)
+\]
+is identically zero.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Form the graph of spaces $\cG$ for $W^{(d)}(\mathbf{K})$, with $5d$ vertices ($d$ copies $O_r$ and $4d$ bars) and $8d$ edges (two attaching seams per bar), so $b_1(\cG) = 8d - 5d + 1 = 3d+1$. Put $P_r := \im(\pi_1 O_r \to \pi_1 W^{(d)}(\mathbf{K}))$.
+
+For each $r \in \{1, \dots, d\}$, the proof of~\cite[Lemma~2.1, pp.~16--17]{X} uses solely the untouched cable bar $6_r 7_r$ and untouched product bar $4_r 5_r$ attached to $O_r$; hence $P_r$ is abelian and all additive relations of~\cite[Table~1]{X} hold in $P_r$ independently of basing inside $O_r$. Now follow~\cite[Theorem~2.2, pp.~17--18]{X} in copy $r$:
+\begin{itemize}
+\item Self-transport at seam $5_r$ in untouched bar $4_r 5_r$ fixes $x_{5_r}$ and $z_r = x_{2_r}$, hence fixes $x_{0_r} = z_r - x_{5_r}$, while self-match $5_{r,s}$ maps $x_{0_r} \mapsto 2 x_{5_r} - x_{7_r} = 2 z_r$. Putting $s_r := z_r$ gives $x_r = 2 s_r$, $y_r = -5 s_r$, and $x_{5_r} = -s_r$.
+\item Self-transport at seam $2_r$ in untouched bar $1_r 2_r$ fixes $x_{2_r} = s_r$ and takes $b_r = x_{4_r}$ to $-x_{5_r} = s_r$, so $b_r = s_r$ and $P_r = \langle s_r \rangle$ is cyclic on $s_r$, with $x_{3_r} = 4 x_r + y_r - 2 b_r = s_r$.
+\item Self-transport at seam $3_r$ takes place inside cross-wired bar $0_{r-1} 3_r = S^1 \times H(K_0^{(r-1)})$, whose central $S^1$-fiber is $x_{3_r} = s_r$. Fixing $s_r$ fixes all of the cyclic group $P_r = \langle s_r \rangle$, in particular $x_{8_r}$. On the other hand, self-match $3_{r,s}$ ($3_r : 8_r, 9_r$, $k=1$) sends $x_{8_r} \mapsto x_{3_r} - x_{9_r} = x_{8_r} + x_{0_r}$, forcing $x_{0_r} = 2 s_r = 0$.
+\item Hence $x_{7_r} = -2 x_r = 0$ and $x_{11_r} = -x_r = 0$. Untouched cable bar $6_r 7_r$ identifies $x_{10_r} = b_r + x_r = 3 s_r$ with $x_{11_r} - x_{7_r} = 0$, giving $3 s_r = 0$. Combining $2 s_r = 3 s_r = 0$ yields $s_r = 0$, so $P_r = 1$ for every $r = 1, \dots, d$.
+\end{itemize}
+For the cable bar $6_r 7_r$, either attaching seam generates the cable-bar group; for the knot and product bars, the attaching seams contain the $S^1$-fiber and the two self-match circles, which normally generate the bar group by~\cite[Proposition~2.3, p.~19]{X} (cf.~\cite[p.~18]{X}). Since $P_r = 1$ for all $r$, every vertex group of $\cG$ maps trivially into $\pi_1 W^{(d)}(\mathbf{K})$. By van Kampen's theorem, $\pi_1 W^{(d)}(\mathbf{K}) \cong \pi_1(\cG) \cong F_{3d+1}$, and every boundary torus $T_j^2$ (parallel to an interface in some $Y_r \subset O_r$) has trivial $\pi_1$-image.
+
+Take a maximal tree $T \subset \cG$ consisting of one edge from each of the $3d$ internal bars ($1_r 2_r, 4_r 5_r, 6_r 7_r$), both edges from the $d-1$ cross-wired bars $0_1 3_2, \dots, 0_{d-1} 3_d$ (joining $O_1, \dots, O_d$ into a path), and one edge from the closing bar $0_d 3_1$. The $3d+1$ remaining edges give free generators $t_{1_r 2_r}, t_{4_r 5_r}, t_{6_r 7_r}$ ($1 \le r \le d$) and $t_{0_d 3_1}$. Reading the circuits of Lemma~\ref{lem:circuits} gives
+\begin{equation}\label{eq:nielsen}
+\begin{aligned}
+m_{1_r} = t_{1_r 2_r}^{-1}, \qquad m_{2_r} &= t_{6_r 7_r}^{-1}, \qquad m_{3_r} = t_{4_r 5_r}^{-1} \qquad (1 \le r \le d), \\
+m_{0_*} &= \Biggl(\prod_{r=1}^d t_{6_r 7_r}\Biggr) t_{0_d 3_1},
+\end{aligned}
+\end{equation}
+an elementary Nielsen transformation of the free basis. This proves (1).
+
+(2) Attaching the $3d+1$ caps $T_j^2 \times D^2$ kills all $3d+1$ free generators $\{m_j\}$, so $\pi_1(X^{(d)}(\mathbf{K})) = 1$. Each $O_r$ has $\chi(O_r) = \chi(F)\chi(\Sigma_{0,3}) = (-2)(-1) = 2$, while every bar, cap, and gluing $3$-manifold has Euler characteristic $0$; hence $\chi(X^{(d)}(\mathbf{K})) = 2d$. Since $X^{(d)}(\mathbf{K})$ is closed, oriented, and simply connected, $H_1 = H_3 = 0$ and $H_2(X^{(d)}(\mathbf{K});\Z) \cong \Z^{\chi - 2} = \Z^{2d-2}$.
+
+(3) Removing the open cap $\Int(\nu C_j) = \Int(T_j^2 \times D^2)$ leaves only the $3d$ relations $\{m_i = 1 : i \ne j\}$ in $F_{3d+1}$, so $\pi_1(X^{(d)}(\mathbf{K}) \setminus \Int(\nu C_j)) \cong \Z\langle m_j \rangle$. In the exact homology sequence of $(X^{(d)}, X^{(d)} \setminus \Int(\nu C_j))$,
+\[
+H_2(X^{(d)};\Z) \xrightarrow{\;\cdot [C_j]\;} H_2(X^{(d)}, X^{(d)} \setminus \Int(\nu C_j);\Z) \xrightarrow{\;\partial\;} H_1(X^{(d)} \setminus \Int(\nu C_j);\Z) \longrightarrow H_1(X^{(d)};\Z) = 0,
+\]
+excision identifies $H_2(X^{(d)}, X^{(d)} \setminus \Int(\nu C_j);\Z) \cong H_2(T_j^2 \times D^2, T_j^2 \times S^1;\Z) \cong \Z$ generated by the meridian disk $\{*\} \times D^2$, whose boundary is the generator $[m_j]$. Thus $\partial$ is an isomorphism, forcing $\beta \cdot [C_j] = 0$ for every $\beta \in H_2(X^{(d)};\Z)$. Unimodularity of the intersection form of $X^{(d)}$ then gives $[C_j] = 0$.
+
+(4) Since $E(K_a^{(r)}) \subset S^3$ is a knot exterior, $H_1(E(K_a^{(r)});\Z) \cong \Z\langle \mu_{r,a} \rangle$ and $H_2(E(K_a^{(r)});\Z) = 0$, so K\"unneth gives $H_2(N_{r,a};\Z) \cong \Z\langle [S^1 \times \mu_{r,a}] \rangle$. Inside $H(K_a^{(r)}) = (P_0 \times I) \cup_{\partial_o P_0 \times I} E(K_a^{(r)})$, the outer cuff $\mu_{r,a}$ of the pair of pants $P_0$ is homologous to a signed sum $\pm a \pm b$ of the two inner cuffs (the two self-match circles of the bar). Crossing with $S^1$, $[S^1 \times \mu_{r,a}] = \pm[S^1 \times a] \pm [S^1 \times b]$ in $H_2(X^{(d)};\Z)$. Each self-match torus is parallel along its polygon collar to a cap core $C_j$, which vanishes by~\eqref{eq:caps-zero}.
+\end{proof}
+
+\begin{theorem}[Signature, spin structure, and Freedman classification]\label{thm:freedman}
+For every integer $d \ge 2$ and every $2d$-tuple of knots $\mathbf{K}$, the closed oriented smooth $4$-manifold $X^{(d)}(\mathbf{K})$ satisfies $\sigma(X^{(d)}(\mathbf{K})) = 0$ and $w_2(X^{(d)}(\mathbf{K})) = 0$. Consequently, its intersection form is $\bigoplus^{d-1} \left(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\right)$, and
+\[
+X^{(d)}(\mathbf{K}) \cong_{\mathrm{top}} \#^{d-1}(S^2 \times S^2).
+\]
+In particular, $X^{(2)}(\mathbf{K}) \cong_{\mathrm{top}} S^2 \times S^2$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Signature.} First consider $X^{(d)}_* \cong_{\mathrm{diff}} \Sigma_d(X_*, C_0)$ (Remark~\ref{rem:branched}). The deck transformation $g$ of order $d$ has fixed-point set $\widetilde{C_0}$, which has trivial normal bundle ($\widetilde{C_0} \cdot \widetilde{C_0} = 0$). By the Atiyah--Singer $G$-signature theorem~\cite{AS68}, $\sigma(g^k, X^{(d)}_*) = \csc^2(\pi k/d)(\widetilde{C_0} \cdot \widetilde{C_0}) = 0$ for $1 \le k \le d-1$. Since $\sigma(X_*) = 0$ ($X_*$ is a homotopy $4$-sphere),
+\[
+\sigma(X^{(d)}_*) = d \cdot \sigma(X_*) - \sum_{k=1}^{d-1} \sigma(g^k, X^{(d)}_*) = 0.
+\]
+To pass from $X^{(d)}_*$ to arbitrary knots $\mathbf{K}$, replace each of the $2d$ unknot-exterior pieces $S^1 \times E(U)$ one at a time by $S^1 \times E(K)$ along its closed $3$-manifold boundary $T^3 = S^1 \times \partial E(U)$, matching $(S^1\text{-fiber}, \mu_U, \lambda_U)$ to $(S^1\text{-fiber}, \mu_K, \lambda_K)$. By Novikov additivity along $T^3$, the signature change equals
+\[
+\sigma\bigl((S^1 \times E(K)) \cup_{T^3} (-(S^1 \times E(U)))\bigr) = \sigma\bigl(S^1 \times S^3_0(K)\bigr) = 0,
+\]
+where $S^3_0(K) = E(K) \cup_{T^2} (-E(U))$ is $0$-surgery on $K$ (since $\lambda_U$ bounds the meridian disk of the solid torus $E(U)$) and $S^1 \times S^3_0(K)$ admits an orientation-reversing reflection in the $S^1$-factor. Iterating over all $2d$ bars gives $\sigma(X^{(d)}(\mathbf{K})) = 0$.
+
+\emph{Step 2: Spin structure.} Consider first $X^{(d)}_* = \Sigma_d(X_*, C_0)$, and let $\pi : V_d := X^{(d)}_* \setminus \Int(\nu \widetilde{C_0}) \to V_1 := X_* \setminus \Int(\nu C_0)$ be the unbranched $d$-fold cyclic covering. By~\cite[Proposition~2.3]{X} (for $V_1$) and Theorem~\ref{thm:pi1}(3) (for $V_d$), $\pi_1(V_1) \cong \Z\langle m_0 \rangle$ and $\pi_1(V_d) \cong \Z\langle m_{0_*} \rangle$ with $\pi_*(m_{0_*}) = d \cdot m_0$. Let $\mathfrak{s}_*$ be the unique spin structure on the homotopy $4$-sphere $X_*$; its restriction to $\partial V_1 = T_0^2 \times S^1$ has bounding spin structure (holonomy $-1$) on the meridian $m_0$. Hence $\pi^*(\mathfrak{s}_*|_{V_1})$ restricts on $\partial V_d = T_{0_*}^2 \times S^1$ to the same spin structure on $T_{0_*}^2$ and holonomy $(-1)^d$ on $m_{0_*}$.
+\begin{itemize}
+\item If $d$ is odd, $(-1)^d = -1$ is already bounding on $m_{0_*}$, so $\pi^*(\mathfrak{s}_*|_{V_1})$ extends directly across $T_{0_*}^2 \times D^2$ to $X^{(d)}_*$.
+\item If $d$ is even, $(-1)^d = +1$. Since $H^1(V_d;\Z/2) \cong \Hom(\pi_1 V_d, \Z/2) \cong \Z/2$, there is a unique nonzero class $\alpha_d \in H^1(V_d;\Z/2)$, which evaluates to $1$ on $m_{0_*}$ and vanishes on $H_1(T_{0_*}^2;\Z/2)$ (as $\pi_1(T_{0_*}^2) \to \pi_1(V_d)$ is trivial by Theorem~\ref{thm:pi1}(1)). Twisting $\pi^*(\mathfrak{s}_*|_{V_1})$ by $\alpha_d$ flips the holonomy on $m_{0_*}$ from $+1$ to $-1$ while leaving the spin structure on $T_{0_*}^2$ unchanged, so $\pi^*(\mathfrak{s}_*|_{V_1}) \otimes \alpha_d$ extends across $T_{0_*}^2 \times D^2$ to $X^{(d)}_*$.
+\end{itemize}
+Now replace each $S^1 \times E(U)$ by $S^1 \times E(K)$ along $T^3 = S^1_{\mathrm{bar}} \times S^1_\mu \times S^1_\lambda$. A spin structure on $T^3$ extends over $S^1 \times E(U) = S^1_{\mathrm{bar}} \times S^1_\mu \times D^2_\lambda$ if and only if it is bounding on $S^1_\lambda$ (with arbitrary spin structures on $S^1_{\mathrm{bar}}$ and $S^1_\mu$). For any knot $K \subset S^3$, the unique spin structure on $S^3$ restricts to a spin structure on $E(K)$ bounding on both $\mu_K$ and $\lambda_K$; twisting by the generator of $H^1(E(K);\Z/2) \cong \Z/2$ flips $\mu_K$ while preserving the bounding spin structure on $\lambda_K$ (since $\lk(\lambda_K, K) = 0$). Crossing with either spin structure on $S^1_{\mathrm{bar}}$ realizes the exact same four spin structures on $T^3$, so the spin structure extends across $S^1 \times E(K)$ for every bar. Thus $w_2(X^{(d)}(\mathbf{K})) = 0$.
+
+\emph{Step 3: Homeomorphism type.} By Theorem~\ref{thm:pi1}(2) and Steps~1--2, $X^{(d)}(\mathbf{K})$ is closed, simply connected, smooth, and spin with indefinite even unimodular intersection form of rank $2d-2$ and signature $0$, hence isomorphic to $\bigoplus^{d-1}\left(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\right)$. By Freedman's theorem~\cite{Fre82}, $X^{(d)}(\mathbf{K}) \cong_{\mathrm{top}} \#^{d-1}(S^2 \times S^2)$.
+\end{proof}
+
+\subsection{An explicit smooth \texorpdfstring{$(S^2 \times S^2)^\circ$}{(S2 x S2)o} embedding in the untwisted manifold \texorpdfstring{$X^{(d)}_*$}{X(d)*}}\label{sec:plumbing}
+
+Unlike the untwisted homotopy $4$-sphere $X_*$ of~\cite[\S6.2]{M}, the untwisted manifold $X^{(d)}_*$ ($d \ge 2$) contains an explicit smooth plumbing of two $0$-framed $2$-spheres. This geometric fact will drive the mod-$\ell$ vacuum vanishing in Section~\ref{sec:infinitely}.
+
+\begin{theorem}[Explicit smooth $(S^2 \times S^2)^\circ$ plumbing in $X^{(d)}_*$]\label{thm:plumbing}
+For every integer $d \ge 2$, the untwisted manifold $X^{(d)}_* = X^{(d)}(U,U;\dots;U,U)$ contains two smoothly embedded oriented $2$-spheres $S_1, S_2 \subset X^{(d)}_*$ satisfying
+\[
+S_1 \cdot S_1 = 0, \qquad S_2 \cdot S_2 = 0, \qquad |S_1 \cap S_2| = 1 \text{ \textup{(transverse)}}, \qquad S_1 \cdot S_2 = +1.
+\]
+Consequently, a closed regular neighborhood $N(S_1 \cup S_2) \subset X^{(d)}_*$ is diffeomorphic to $(S^2 \times S^2)^\circ := (S^2 \times S^2) \setminus \Int(B^4)$, so $X^{(d)}_*$ splits off a smooth $S^2 \times S^2$ summand, and choosing a coordinate puncture ball $B^4 \subset \Int(O_1)$ disjoint from $S_1 \cup S_2$ and from all $2d$ knot exteriors gives a smooth embedding $(S^2 \times S^2)^\circ \hookrightarrow \Int(X^{(d),\circ}_*)$ into $X^{(d),\circ}_* := X^{(d)}_* \setminus \Int(B^4)$ (as well as a smoothly embedded $+2$-framed $2$-sphere $S_+ = S_1 \# S_2 \subset \Int(X^{(d),\circ}_*)$).
+\end{theorem}
+
+\begin{proof}
+In each untwisted cross-wired bar $0_r 3_{r+1} = S^1 \times H(U)$, the two straight strands in $B^3$ are separated by a properly embedded \emph{separating disk} $D_{\sep} \subset H(U)$ whose boundary $\partial D_{\sep} \subset \partial H(U)$ is the core of the external match annulus $0_r : 5_r \sim 3_{r+1} : 0_{r+1}$ (cf.~\cite[Lemma~6.1, p.~20]{M}). Push $\partial D_{\sep}$ across the attaching pair of pants of seam $3_{r+1}$ to its boundary circle on slot $0_{r+1}|3_{r+1}$. Writing each marked section on seam $3_{r+1}$ as the product section plus $h_{3,s} x_3$, the relative Euler number $e_3 = 1$ and self-match twist $h_{3,8} + h_{3,9} = 1$ (\cite[Tables~1--2]{X}) force $h_{3,0} = 1 - 1 = 0$ (\cite[p.~20]{M}). Thus, for any $t \in S^1$, the embedded $2$-disk $\{t\} \times D_{\sep} \subset S^1 \times H(U)$ has boundary on slot $0_{r+1}|3_{r+1}$ of exact slope $x_{0_{r+1}}$ (at fixed $x_{3_{r+1}}$-coordinate $t$).
+
+Fix global product coordinates $(e_1, e_2)$ on the merged cap $0_* = T_{0_*}^2 \times D^2$ identifying the basis $(x_{0_r}, x_{3_r})$ on every slot $0_r|3_r$ with $(e_1, e_2)$ (well-defined by~\eqref{eq:block-monodromy}). By the last two lines of~\eqref{eq:block-monodromy}:
+\begin{itemize}
+\item on every slot $0_r|3_r$, the fiber $x_{0_r}$ has global cap-$0_*$ slope $e_1$;
+\item on every slot $0_r|5_r$, the fiber $x_{0_r}$ maps across the external match $0_r : 5_r \sim 3_{r+1} : 0_{r+1}$ to $x_{3_{r+1}}$ on $0_{r+1}|3_{r+1}$, hence has global cap-$0_*$ slope $e_2$, while the section $x_{5_r} = e_2 - e_1$ projects with degree $\pm 1$ onto the $e_1$-coordinate of $T_{0_*}^2 / \langle e_2 \rangle$.
+\end{itemize}
+
+Pick two distinct $S^1$-heights $t_1 \ne t_2 \in S^1$ in bars $0_d 3_1$ and $0_1 3_2$.
+
+\emph{Construction of $S_1$.} Take $\Delta_{1,1} := \{t_1\} \times D_{\sep}$ in bar $0_d 3_1$ (boundary $e_1 \times \{t_1\}$ on slot $0_1|3_1$) and $\Delta_{1,2} := \{t_1\} \times D_{\sep}$ in bar $0_1 3_2$ (boundary $e_1 \times \{t_1\}$ on slot $0_2|3_2$). Let $\gamma_1 \subset D^2$ be the straight chord of the cap-$0_*$ disk $D^2$ joining the boundary point of slot $0_1|3_1$ to that of slot $0_2|3_2$. Gluing across the product annulus $(e_1 \times \{t_1\}) \times \gamma_1 \subset T_{0_*}^2 \times D^2$ and smoothing corners in the slot collars yields a smoothly embedded oriented $2$-sphere
+\[
+S_1 := \Delta_{1,1} \cup \bigl((e_1 \times \{t_1\}) \times \gamma_1\bigr) \cup (-\Delta_{1,2}) \subset X^{(d)}_*.
+\]
+Shifting $t_1$ slightly to $t_1' \ne t_1$ in both bars and in cap $0_*$ produces a completely disjoint isotopic push-off, so $S_1 \cdot S_1 = 0$.
+
+\emph{Construction of $S_2$.} Take $\Delta'_{2,1} := \{t_2\} \times D_{\sep}$ in bar $0_d 3_1$ (boundary $\{p_1\} \times x_{0_1}$ on slot $0_1|3_1$) and $\Delta'_{2,2} := \{t_2\} \times D_{\sep}$ in bar $0_1 3_2$ (boundary $\{p_2\} \times x_{0_2}$ on slot $0_2|3_2$). Instead of entering cap $0_*$ at $0_r|3_r$ ($r=1,2$), push $\partial \Delta'_{2,r}$ slightly inward to depth $-\varepsilon$ in the collar $Y_r \times [-\varepsilon, 0] \subset O_r$ (completely avoiding cap $0_*$ and $S_1$), cross the slot collar $0_r|3_r \times \{-\varepsilon\}$ into seam $0_r = S^1_{x_{0_r}} \times \Sigma_{0,3}$, and attach the product annulus $x_{0_r} \times \alpha_r \subset (S^1 \times \Sigma_{0,3}) \times \{-\varepsilon\}$, where $\alpha_r \subset \Sigma_{0,3}$ is an embedded arc from $p_r \in \partial_{0_r|3_r}$ to a point $q_r \in \partial_{0_r|5_r}$ chosen so that both $q_1$ and $q_2$ lie at the same $e_1$-coordinate $s_2 \in S^1_{e_1}$ in global cap-$0_*$ coordinates (possible since $x_{5_r} = e_2 - e_1$ surjects onto $S^1_{e_1}$). Returning the outer boundaries $\{q_r\} \times x_{0_r}$ to $Y_r \times \{0\}$ gives two smoothly embedded disks $\Delta_{2,1}, \Delta_{2,2}$ whose boundaries on slots $0_1|5_1$ and $0_2|5_2$ are $\{s_2\} \times e_2$. Let $\gamma_2 \subset D^2$ be the straight chord joining slot $0_1|5_1$ to slot $0_2|5_2$, and set
+\[
+S_2 := \Delta_{2,1} \cup \bigl((\{s_2\} \times e_2) \times \gamma_2\bigr) \cup (-\Delta_{2,2}) \subset X^{(d)}_*.
+\]
+Shifting $t_2 \to t_2'$, taking disjoint parallel arcs $\alpha'_r \subset \Sigma_{0,3}$ ending at $s'_2 \ne s_2$, and shifting the annulus in cap $0_*$ to $(\{s'_2\} \times e_2) \times \gamma_2$ produces a completely disjoint isotopic push-off, so $S_2 \cdot S_2 = 0$.
+
+\emph{Single transverse intersection.} Outside cap $0_*$, $S_1$ and $S_2$ are disjoint: in bars $0_d 3_1$ and $0_1 3_2$ they sit at distinct heights $t_1 \ne t_2$, and $S_1$ never enters $\Int(O_1 \sqcup O_2)$. Inside cap $0_* = T_{0_*}^2 \times D^2$, by~\eqref{eq:merged-circuit} the four slots lie around $\partial D^2$ in the strict alternating cyclic order
+\[
+0_1|3_1 \;<\; 0_1|5_1 \;<\; 0_2|3_2 \;<\; 0_2|5_2
+\]
+for every $d \ge 2$. Therefore the chords $\gamma_1, \gamma_2 \subset D^2$ meet transversely in a unique interior point $z_0 \in \Int(D^2)$, and the dual circles $e_1 \times \{t_1\}$ and $\{s_2\} \times e_2$ in $T_{0_*}^2$ meet transversely in the unique point $(s_2, t_1)$. Hence $S_1 \cap S_2 = \{(s_2, t_1, z_0)\}$ is a single transverse point. Orienting $S_1, S_2$ so that $S_1 \cdot S_2 = +1$, a closed regular neighborhood $N(S_1 \cup S_2)$ is the plumbing of two trivial $D^2$-bundles over $S^2$, i.e., $(S^2 \times S^2)^\circ$, and resolving $(s_2, t_1, z_0)$ inside $N(S_1 \cup S_2)$ gives a smoothly embedded $2$-sphere $S_+ = S_1 \# S_2$ of self-intersection $+2$.
+\end{proof}
+
+\section{The Positive Matching Variety \texorpdfstring{$M_+^{(d)}$}{M+(d)}, Width Reduction, Charge Grading, and Vertical Reduction}\label{sec:matching}
+
+From now on, we specialize each knot $K_a^{(r)}$ ($1 \le r \le d$, $a \in \{0,1\}$) to the $(2, p_{r,a})$-torus satellite knot $K(p_{r,a})$ of~\cite[\S3.1, p.~21]{X} with odd prime $p_{r,a} \ge 5$ (whose link-exterior restriction at an active $\SL_2$-character factors, after twisting by a sign character, through the double-twist knot filling $D(\pm 2 p_{r,a})$ of~\cite[\S\S3.1--3.2]{X}, with the companion representation glued separately), so that bar $0_r 3_{r+1}$ carries $K(p_{r,0})$ and bar $1_r 2_r$ carries $K(p_{r,1})$. We write $\mathbf{p} = (p_{r,a})_{1 \le r \le d,\; a \in \{0,1\}}$ and $X^{(d)}(\mathbf{p})$ for the resulting closed manifold.
+
+\subsection{Matched characters on the positive chart \texorpdfstring{$M_+^{(d)}$}{M+(d)}}
+
+Label the squared traces of the $3d+1$ polygons of $X^{(d)}(\mathbf{p})$ by $t_{0_*} = x^2$ on the merged $4d$-sided polygon $0_*$, and $t_{1_r} = y_r^2$, $t_{2_r} = X_r^2$, $t_{3_r} = \widetilde{Y}_r^2$ on the untouched polygons $1_r, 2_r, 3_r$ ($1 \le r \le d$). Let $(c_r, h_r)$ denote the meridian trace and squared longitude coefficient~\cite[eq.~(3.5)]{X} of an active $\SL_2$-character of $\pi_1 E(K(p_{r,0}))$ on bar $0_r 3_{r+1}$ (in the sense of~\cite[Lemma~3.1]{X}), and let $(C_r, H'_r)$ denote the active parameters of $\pi_1 E(K(p_{r,1}))$ on bar $1_r 2_r$.
+
+Write $e_{0_r 3_{r+1}}$ for the commutator trace $\tr[a,\lambda]$ of the external circle of cross-wired bar $0_r 3_{r+1}$. Matching the squared traces around the merged polygon $0_*$ imposes
+\[
+e_{0_1 3_2}^2 = e_{0_2 3_3}^2 = \cdots = e_{0_d 3_1}^2 = t_{0_*} = x^2.
+\]
+Over the locus $t_{0_*} = x^2 \ne 0$ (which is inverted on our localized charts), these equations split the matched determinant-one character space into $2^{d-1}$ disjoint clopen external sign sectors (modulo the parametrization redundancy $(x, \epsilon_r) \mapsto (-x, -\epsilon_r)$ leaving $e_{0_r 3_{r+1}} = \epsilon_r x$ fixed, while negating $e_{0_r 3_{r+1}}$ itself is broken by the commutator equations below).
+
+Setting $x := e_{0_1 3_2}$, the $d-1$ joint outer-surface sums $e_{0_r 3_{r+1}} + x$ ($2 \le r \le d$) equal $2x \ne 0$ at the pin (and at the residue pin in good odd characteristic) and are authorized exterior localizations by~\cite[\S6.6, p.~77]{X}; since $e_{0_r 3_{r+1}}^2 = x^2$, inverting $\prod_{r=2}^d (e_{0_r 3_{r+1}} + x)$ selects the positive external sign sector
+\begin{equation}\label{eq:Mplus-sign}
+e_{0_1 3_2} = e_{0_2 3_3} = \cdots = e_{0_d 3_1} = x
+\end{equation}
+scheme-theoretically. Within~\eqref{eq:Mplus-sign}, fixing the meridian lift of trace $\tilde{c}_r$ and the lift of $a_r$ of trace $x$ on incoming cross-wired bar $0_{r-1} 3_r$ still leaves a binary sign choice for the third trace $\tr(b_r)$: writing $P_r := \tr(a_r)\tr(b_r)\tr(a_r b_r)$ for the triple product recovered from exterior squared readings by the polarized identity~\cite[eq.~(3.8), p.~27]{X}, matching squared traces gives $(P_r/(\tilde{c}_r x))^2 = y_r^2$, not yet $P_r/(\tilde{c}_r x) = y_r$ (the opposite choice flips $-\tilde{c}_r x y_r$ to $+\tilde{c}_r x y_r$ while preserving~\eqref{eq:Mplus-sign}). Following~\cite[Lemma~10.1, pp.~125--126]{X}, inverting the exterior sign test $P_r/(\tilde{c}_r x) + y_r \ne 0$ (equivalently $P_r + \tilde{c}_r x y_r \ne 0$) on every cross-wired bar $0_{r-1} 3_r$---together with reading $X_r$ on $1_r 2_r$ by dividing its triple product by $\widetilde{Y}_r C_r$, and then $z_r$ on $4_r 5_r$ by dividing its triple product by $X_r x$, as in~\cite[p.~126]{X}---enforces $P_r/(\tilde{c}_r x) = +y_r$ and the signs in~\eqref{eq:Mplus-eqs} in the localized coordinate ring.
+
+\begin{definition}[The positive matching chart $M_+^{(d)}$]\label{def:Mplus}
+Relabeling $(\tilde{c}_r, \tilde{h}_r) := (c_{r-1}, h_{r-1})$ (the parameters of bar $0_{r-1} 3_r$, incident to seam $3_r$ of copy $r$) and writing $\lambda_r$ for the preferred longitude of the knot $K(p_{r-1,0})$ carried by this incoming cross-wired bar $0_{r-1} 3_r$, we define the \emph{positive matching chart} $M_+^{(d)} \subset \A^{4d+1}$ by the $d$ coupled triples of commutator and Fricke equations of~\cite[eqs.~(3.6)--(3.7)]{X} selected inside the positive external sign sector~\eqref{eq:Mplus-sign} by the exterior sign tests above:
+\begin{equation}\label{eq:Mplus-eqs}
+\begin{aligned}
+x - 2 &= \tilde{h}_r \bigl(x^2 + y_r^2 + \tilde{c}_r^2 - \tilde{c}_r x y_r - 4\bigr), \\
+y_r - 2 &= H'_r \bigl(X_r^2 + \widetilde{Y}_r^2 + C_r^2 - C_r X_r \widetilde{Y}_r - 4\bigr), \\
+Z_r^2 &= (X_r^2 - 4)(x^2 - 4) + 4(\widetilde{Y}_r - 2),
+\end{aligned}
+\qquad (r = 1, \dots, d),
+\end{equation}
+where $Z_r = 2 z_r - X_r x$ with $z_r$ the product trace on bar $4_r 5_r$. Writing $\mathcal{M}_r$ for the matching surface defined by the $r$-th triple of equations in~\eqref{eq:Mplus-eqs}, we have
+\[
+M_+^{(d)} = \mathcal{M}_1 \times_{\A^1_x} \mathcal{M}_2 \times_{\A^1_x} \cdots \times_{\A^1_x} \mathcal{M}_d.
+\]
+\end{definition}
+
+Fix a ground number field $k_0$ of coefficients (over which the skein-width theory and reference auxiliary points are defined, as in~\cite[Proposition~3.3]{X}). By a \emph{pin} on $M_+^{(d)}$, we mean a generic point of a designated smooth geometrically integral component $M_+^{(d),\pin} \subseteq M_+^{(d),\sm}$ defined over a characteristic-zero field extension $k$ of $k_0$ (containing the active knot parameters) equipped with a discrete valuation ring $\cO \subset k$ ($\Frac(\cO) = k$) extending the $\ell$-adic valuation at a good odd prime $\ell$, whose reduction modulo the maximal ideal of $\cO$ gives the \emph{residue pin} over the residue field $\kappa$ of characteristic $\ell$ (cf.~\cite[\S3.3 \& Proposition~3.3]{X}). We always choose the active knot data and pin with the full genericity and good-reduction properties of~\cite[Propositions~3.2 \& 3.3]{X}, so that each bar triple $(0_{r-1} 3_r, 1_r 2_r, 4_r 5_r)$ ($1 \le r \le d$) projects generically to the one-copy matching locus (including the marginal multiplicative independence on Heegaard pants and independent free-leg cable values required by~\cite[Theorem~5.B, p.~50]{X}, which hold on each triple also in the identical-parameter diagonal case), and every triple-product sign test $P_r + \tilde{c}_r x y_r$ is nonzero at both the pin and the residue pin.
+
+\begin{proposition}[Smoothness, geometric integrality, and rational rigidity of $M_+^{(d)}$]\label{prop:Mplus}
+Let $k_0$ be the fixed ground number field and $\ell$ a common odd prime of good reduction obtained by repeating the successive-choice density argument of~\cite[Proposition~3.3]{X} across $2d$ active knot curves (yielding a coupled pin on $M_+^{(d)}$ with good reduction to a residue pin over the residue field $\kappa$ of characteristic $\ell$), together with $2d$ odd primes $\mathbf{p} = (p_{r,a})$ ($p_{r,a} \ge 5$)---either mutually distinct, or identical across $r$ for the symmetric branched cover $\Sigma_d(X_1, C_0)$---whose active knot parameters $(\tilde{c}_r, \tilde{h}_r, C_r, H'_r)$ lie in the nonempty Zariski open locus of~\cite[Proposition~3.2]{X} (in particular, $\tilde{h}_r(\tilde{c}_r^2 - 4) \ne 0$, $H'_r \ne 0$, and $C_r^2 \ne 4$). Let $k_{\knot}$ be the field of definition of the fixed active knot characters (in characteristic zero or good residue characteristic $\ell$, i.e., inside $\kappa$).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Smoothness and differentials.} At a generic point (the pin) of $M_+^{(d)}$ (with $x$ generic over $k_{\knot}$ and each $(y_r, X_r, \widetilde{Y}_r, Z_r)$ generic in the fiber of $\mathcal{M}_r \to \A^1_x$), the fiber product $M_+^{(d)}$ is smooth of dimension $d+1$ over $k_{\knot}$, all $3d+1$ squared polygon traces $x^2, y_r^2, X_r^2, \widetilde{Y}_r^2$ have nowhere-vanishing differential on an open neighborhood of the pin, and every constituent bar representation has Zariski-dense image in $\SL_2$.
+\item \emph{Geometric integrality and the pinned component $M_+^{(d),\pin}$.} The discriminant in $y_r$ of the first conic in~\eqref{eq:Mplus-eqs} factors explicitly as
+\begin{equation}\label{eq:discriminant}
+\Delta_r(x) := \tilde{h}_r^2(\tilde{c}_r^2 - 4)x^2 + 4\tilde{h}_r x - 4\tilde{h}_r\bigl(\tilde{h}_r(\tilde{c}_r^2 - 4) + 2\bigr) = \tilde{h}_r^2(\tilde{c}_r^2 - 4)\,(x - 2)\,(x - \alpha_r^-),
+\end{equation}
+where, since $\tilde{h}_r(\tilde{c}_r^2 - 4) = (\tr \lambda_r)^2 - 4 \ne 0$ by~\cite[eq.~(3.5), p.~23]{X},
+\[
+\alpha_r^- := -2 - \frac{4}{\tilde{h}_r(\tilde{c}_r^2 - 4)} = -2 - \frac{4}{(\tr \lambda_r)^2 - 4}.
+\]
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Distinct-prime case:} Whenever $\alpha_1^-, \dots, \alpha_d^- \in \overline{k_{\knot}} \setminus \{2\}$ are pairwise distinct (a nonempty Zariski open condition on the product of the active knot character curves, since $\tr \lambda_r$ is nonconstant on each curve by~\cite[\S3.2]{X}), the smooth locus $M_+^{(d),\pin} := M_+^{(d),\sm}$ is \emph{globally geometrically integral} of dimension $d+1$ over $k_{\knot}$ (and over the residue field $\kappa$ of characteristic $\ell$ at good reduction).
+\item \emph{Identical-prime case ($\Sigma_d(X_1, C_0)$):} When all $(\tilde{c}_r, \tilde{h}_r, C_r, H'_r)$ coincide, away from $\Delta_1(x) = 0$ the smooth locus $M_+^{(d),\sm}$ is a disjoint union of $2^{d-1}$ smooth geometrically integral $(d+1)$-folds, separated by the regular exterior functions $y_r - y_1$ and $y_r - (\tilde{c}_1 x - y_1)$ ($2 \le r \le d$). Fixing the pin on the diagonal sheet $y_r = y_1$ ($2 \le r \le d$) and inverting $\Delta_1(x)$ together with the $d-1$ nonvanishing differences $y_r - (\tilde{c}_1 x - y_1)$ isolates the unique smooth geometrically integral component $M_+^{(d),\pin} \subset M_+^{(d),\sm}$ containing the pin.
+\end{enumerate}
+\item \emph{External rational rigidity.} Over any algebraically closed extension of the characteristic-zero field of definition of the pin, any family of external characters (in the sense of~\cite[\S3.3]{X}) on the $3d$ bars $0_r 3_{r+1}, 1_r 2_r, 4_r 5_r$ parametrized by a nonempty open subset of $\PP^1$ through the pin---with regular squared traces and generic point coming from projective representations matching all $3d+1$ polygon squared traces---is constant. In good residue characteristic $\ell$, the same constancy holds for every family on $\A^1$ through the residue pin.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By~\cite[Proposition~3.2(1)]{X}, each $\mathcal{M}_r$ is smooth at its generic point with $dx \ne 0$, so $\pi_r : \mathcal{M}_r \to \A^1_x$ is smooth of relative dimension $1$ on a nonempty Zariski open $\mathcal{U}_r \subset \mathcal{M}_r$ (and likewise in good odd characteristic $\ell$, as the double cover remains separable by~\cite[Prop.~3.3(1)]{X}). Hence $\mathcal{U}_1 \times_{\A^1_x} \cdots \times_{\A^1_x} \mathcal{U}_d$ is smooth of dimension $1 + d = d+1$, and each coordinate projection $p_r : \mathcal{U}_1 \times_{\A^1_x} \cdots \times_{\A^1_x} \mathcal{U}_d \to \mathcal{U}_r$ is a base change of smooth morphisms, hence smooth, so pullback on cotangent spaces is injective. By~\cite[Proposition~3.2(1)]{X}, $dx, dy_r, dX_r, d\widetilde{Y}_r$ are nonzero at the generic point of $\mathcal{M}_r$, so all $3d+1$ differentials $d(x^2), d(y_r^2), d(X_r^2), d(\widetilde{Y}_r^2)$ are nonzero at the pin; shrinking to the open complement of their zero loci and of $\{x y_r X_r \widetilde{Y}_r \Delta_r(x) = 0\}$ gives the desired neighborhood. Realization and Zariski density of every bar representation follow bar-by-bar from~\cite[Prop.~3.2(1)]{X}.
+
+(2a) Direct expansion verifies~\eqref{eq:discriminant}, and smoothness of the first conic ($b \ne 0$ in~\cite[p.~25]{X}) ensures $\alpha_r^- \ne 2$. Since $\tilde{h}_r(\tilde{c}_r^2 - 4) = (\tr \lambda_r)^2 - 4$ by~\cite[eq.~(3.5), p.~23]{X} and $\tr \lambda_r$ is nonconstant on each active knot curve, $\alpha_r^-$ is nonconstant on each curve, so pairwise distinctness of $\alpha_1^-, \dots, \alpha_d^-, 2$ is a nonempty Zariski open condition.
+
+Work over the algebraically closed constant field $\overline{k_{\knot}}$, and let $R$ be the coordinate ring of $M_+^{(d)} \times_{\Spec k_{\knot}} \Spec \overline{k_{\knot}}$ defined by~\eqref{eq:Mplus-eqs} in $\overline{k_{\knot}}[x, y_r, X_r, \widetilde{Y}_r, Z_r]$. Dividing the first two equations of~\eqref{eq:Mplus-eqs} by the nonzero constants $\tilde{h}_r$ and $H'_r$, the $3d$ equations are successively monic quadratic in $y_r$, $\widetilde{Y}_r$, and $Z_r$ over the polynomial ring $\overline{k_{\knot}}[x, X_1, \dots, X_d]$. Hence $R$ is finite free of rank $8^d$ over $\overline{k_{\knot}}[x, X_1, \dots, X_d]$; in particular, $R$ is flat (torsion-free) over $\overline{k_{\knot}}[x]$, so passing to the ordinary generic fiber over $F := \overline{k_{\knot}}(x)$ yields an injection $R \hookrightarrow R \otimes_{\overline{k_{\knot}}[x]} F$.
+
+Set $K_r := F(\sqrt{\Delta_r(x)})$. Although all $d$ quadratic extensions branch at $x=2$, for every nonempty subset $S \subseteq \{1,\dots,d\}$ the product
+\[
+\prod_{r \in S} \Delta_r(x) = \Biggl(\prod_{r \in S} \tilde{h}_r^2(\tilde{c}_r^2 - 4)\Biggr) (x - 2)^{|S|} \prod_{r \in S} (x - \alpha_r^-)
+\]
+has valuation $1$ at every $x = \alpha_r^-$ ($r \in S$), because $\alpha_1^-, \dots, \alpha_d^-, 2$ are pairwise distinct. Hence $\prod_{r \in S} \Delta_r(x)$ is not a square in $F^\times$. Since $\operatorname{char} k_{\knot} \ne 2$, Kummer theory implies that $K_1, \dots, K_d$ are linearly disjoint over $F$, so $L := K_1 \otimes_F \cdots \otimes_F K_d$ is a field of degree $2^d$ over $F$.
+
+For each $r$, over $K_r = F(y_r)$ the affine curve $C_{r,\eta} \subset \A^3_{X_r, \widetilde{Y}_r, Z_r}$ cut out by the second and third equations of~\eqref{eq:Mplus-eqs} is a nonempty open subvariety of the smooth projective genus-$1$ double cover $E_{r,\eta}$ of the smooth rational projective completion $\PP^1_{U_r}$ of the second conic (by nonvanishing of the binary quartic discriminant $4I^3 - J_4^2$ of~\cite[p.~26]{X}, and separability with four distinct geometric branch points in good odd characteristic by~\cite[p.~29]{X}). Thus $C_{r,\eta}$ is geometrically integral over $K_r$, so $C_{r,L} := C_{r,\eta} \times_{\Spec K_r} \Spec L$ is geometrically integral over $L$. Therefore the ordinary generic fiber $\Spec(R \otimes_{\overline{k_{\knot}}[x]} F) \cong C_{1,L} \times_{\Spec L} \cdots \times_{\Spec L} C_{d,L}$ is integral as a finite product of geometrically integral varieties over the field $L$. Consequently $R \otimes_{\overline{k_{\knot}}[x]} F$ is an integral domain, hence so is its subring $R$. Thus $M_+^{(d)}$---and its nonempty open smooth locus $M_+^{(d),\sm}$---is geometrically integral over $k_{\knot}$.
+
+(2b) When all parameters coincide, $K_1 = \dots = K_d$ gives $K_1^{\otimes_F d} \cong K_1^{\oplus 2^{d-1}}$, with summands indexed by sign choices $\varepsilon_r \in \{\pm 1\}$ ($2 \le r \le d$) for $\sqrt{\Delta_1(x)}$ on copy $r$, i.e., $y_r = y_1$ ($\varepsilon_r = +1$) or $y_r = \tilde{c}_1 x - y_1$ ($\varepsilon_r = -1$). Away from $\Delta_1(x) = 0$, the coordinate ring $R[\Delta_1(x)^{-1}]$ splits into $2^{d-1}$ direct factors, each finite free over $\overline{k_{\knot}}[x, \Delta_1(x)^{-1}, X_1, \dots, X_d]$ and hence injecting into its localization at $F$. Putting $C_{1,K_1}^{(+1)} := C_{1,\eta}$ and letting $C_{1,K_1}^{(-1)}$ denote the conjugate affine genus-$1$ curve over $K_1$ obtained by replacing $y_1$ with $\tilde{c}_1 x - y_1$, the ordinary generic fiber of each factor over $F$ is $\prod_{r=1}^d C_{1,K_1}^{(\varepsilon_r)}$ (fiber product over the field $K_1$, with $\varepsilon_1 = +1$), which is integral over $K_1$. Thus each of the $2^{d-1}$ disjoint sheets is geometrically integral over $k_{\knot}$, and inverting $y_r - (\tilde{c}_1 x - y_1) = \pm \sqrt{\Delta_1(x)}/\tilde{h}_1$ ($2 \le r \le d$) isolates the smooth geometrically integral diagonal component $M_+^{(d),\pin}$ containing the pin.
+
+(3) Let $f : C \to \Spec A_{\ext}^{(d)}$ be a family of external characters through the pin, with $C \subset \PP^1$ open (char~$0$) or $C = \A^1$ (good char~$\ell$). For each fixed $r \in \{1,\dots,d\}$, restricting $f$ to the three bars $(0_{r-1} 3_r, 1_r 2_r, 4_r 5_r)$ produces a family of external characters of one copy of~\cite{X} through the copy-$r$ pin whose squared traces match around $(0_*, 1_r, 2_r, 3_r)$. By~\cite[Proposition~3.2(2)--(3)]{X}, this restriction is constant on $C$. Since these $d$ triples partition all $3d$ non-cable bars of $X^{(d)}$, $f$ is constant.
+\end{proof}
+
+\subsection{Width reduction, conserved charges \texorpdfstring{$\Gamma^{(d)}$}{Gamma(d)}, and vertical reduction}
+
+Choose narrow Heegaard markings on all $3d$ handle bars $0_r 3_{r+1}, 1_r 2_r, 4_r 5_r$ by applying~\cite[Proposition~3.4]{X} to each bar. Cut $X^{(d)}(\mathbf{p})$ along $Y^{(d)} = \bigsqcup_{r=1}^d Y_r$ ($11d$ slots) and the $3d$ Heegaard splitting pages $\Sigma_b$. Let $W^{\ini}(X^{(d)})$ denote the closed evaluation with integral lifts (one lift per color at separated weights) after the external pin localization of~\cite[\S5.1]{X}.
+
+\begin{theorem}[Width reduction on $X^{(d)}$, cf.~{\cite[Theorem~5.A]{X}}]\label{thm:width}
+For the pin on $M_+^{(d),\pin}$ of Proposition~\ref{prop:Mplus}, the narrow Heegaard markings, and the external localization above, the inclusion of the width-zero sewing into $W^{\ini}(X^{(d)})$ is an equivalence at separated weights, on the one-color fibers, over the separated lattice $k[\tau]$ (where $\tau$ of bidegree $|\tau| = (-2,2)$ denotes the lattice parameter written $r$ in~\cite{F,X,M}), and over the one-color discrete valuation ring $\cO$ at good reduction $\ell$. It preserves the empty filling and all insertions supported away from the cuts.
+\end{theorem}
+
+\begin{proof}
+We check the three steps of~\cite[Theorem~5.A, pp.~43--47]{X} on $X^{(d)}$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Representation recovery:} On each of the $3d$ pages, pick nine external words in a vertex group with invertible adjoint Gram minor at the pin. At any common point of support, the paired sweep Laurent series satisfy all punctured-page trace identities, belt compressions, and polygon matching equations around all $3d+1$ polygons---including the $4d$-sided polygon $0_*$, where adjacent slot and match readings agree via embedded torus paths in cap $0_*$ (\cite[Lemma~5.2]{F}). Since $H^2(H_b;\Z/2)=0$ on every bar $3$-manifold $H_b$ (a homology handlebody), the resulting projective representations lift to $\SL_2$ and give a point of $\Spec A_{\ext}^{(d)}$ over the Laurent-series field.
+\item \emph{Pole exclusion:} Applying the valuation and simultaneous rescaling induction of~\cite[pp.~45--46]{X} to all $3d$ Gram minors and generators of $A_{\ext}^{(d)}$ produces families on $\PP^1 \setminus \{\text{reduced roots}\}$ (or $\A^1$ in char~$\ell$) into $\Spec A_{\ext}^{(d)}$ through the pin. By Proposition~\ref{prop:Mplus}(3), these are constant, excluding all poles on the tested external readings on all $3d$ pages and (since every slot lies on a polygon meeting a Heegaard bar) on all $11d$ slots.
+\item \emph{Verdier quotient vanishing:} Every cut torus $T$ on $Y^{(d)}$ or a Heegaard page is closed and oriented. Restricting the global integral Thom cocycle nullhomotopy of a lifted filling in each color to $T$ forces the Thom class to vanish on $[T]$, so the signed intersection count at $T$ is zero separately in every color (this uses only the existence of the lift, not $H_2(X^{(d)})=0$). Thus the balanced-width hypothesis of~\cite[Theorem~4.4]{F} holds at every cut torus, making the leading pole coefficient invertible in the lower-width Verdier quotient while vanishing by regularity on every support point. Hence the cofiber vanishes at every positive width tuple. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}[Conserved charge group $\Gamma^{(d)}$, exact torsion order, and neutral projection, cf.~{\cite[Propositions~5.2, 5.3, 5.4]{X}}]\label{prop:charges}
+Let $W(X^{(d)})$ be the unrooted width-zero sewing after leg localization, $W^\circ(X^{(d)})$ its rooted extension (with one discriminant root per polygon on all $3d+1$ polygons---using~\cite[\S5, p.~71]{F} for the $4d$-sided polygon $0_*$---and one per pants cut on the $3d$ pages), and $W^e(X^{(d)})$ the vacuum-generated restriction of~\cite[\S5.7]{X}. Define $\Gamma^{(d)} := B_\Sigma^{(d)} \oplus B_{YM}^{(d)}$ by the slot-and-match relations of~\cite[\S5.5]{X} across all $11d$ slots and $11d$ matches.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The forgetful map $B_{YM}^{(d)} \to B_Y^{(d)}$ is surjective with kernel $\bigoplus_m 2\Lambda_m$ (over all $11d$ matches).
+\item The torsion subgroup of $\Gamma^{(d)}$ is an elementary abelian $2$-group of rank $4d+1$:
+\begin{equation}\label{eq:torsion}
+(B_\Sigma^{(d)})_{\tors} \cong (\Z/2)^{3d}, \qquad (B_{YM}^{(d)})_{\tors} \cong (\Z/2)^{d+1}, \qquad \Gamma^{(d)}_{\tors} \cong (\Z/2)^{4d+1},
+\end{equation}
+of exact order $N_{\tors}(d) := |\Gamma^{(d)}_{\tors}| = 2^{4d+1}$ (in particular, coprime to every odd prime $\ell$; for $d=2$, $N_{\tors}(2) = 512$).
+\item For every finite nonempty set $I$ of separated colors in characteristic zero, $W_I^\circ(X^{(d)}) \simeq \bigoplus_{\mathbf{d} \in (\Gamma^{(d)})^I} W_I^\circ(X^{(d)})[\mathbf{d}]$, with collision additivity along any surjection $f : I \twoheadrightarrow J$, preservation of affine horizontality and $\ker \partial$ (where $\partial$ denotes simultaneous weight translation of~\cite[\S3]{F}), and compatibility with $\tau=0$ specialization and root sign actions, identically to~\cite[Proposition~5.3]{X}.
+\item For every finite nonempty color set $I$, the inclusion $W^e(X^{(d)}) \to W(X^{(d)})$ identifies $W^e(X^{(d)})$ with a direct summand, whose projection $\pi_0$ equals in characteristic zero the restriction to sign invariants of projection onto charge $(0,\dots,0) \in (\Gamma^{(d)})^I$. Both the inclusion and $\pi_0$ commute with single-color good reduction modulo $\ell$, fraction-field comparison, separated infinitesimal comparisons, and $\tau=0$ specialization; moreover, the inclusion $W^e \to W$ commutes with expansions at collisions, and a class neutral in every initial color stays neutral in every merged color (\cite[Proposition~5.4, p.~62]{X}). (Non-neutral tuples with zero sum, such as $(c,-c)$, can become neutral upon collision, so in the moment calculation of Theorem~\ref{thm:oriented-sep} arbitrary charge summands are retained prior to collision and projected to charge zero afterward.)
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) At each of the $11d$ slots $s$, the two incidence functionals $o_{l_-}, o_{l_+}$ into $C_0(Y^{(d)})$ are linearly independent and distinct slots have disjoint incidence positions; thus a relation with zero incidence entries must have $v_s = 0$ at every slot, proving injectivity of $J$ and $\ker(B_{YM}^{(d)} \to B_Y^{(d)}) = \bigoplus_m 2\Lambda_m$ verbatim as in~\cite[\S5.5, p.~58]{X}.
+
+(2) Each of the $3d$ connected Heegaard pages contributes one $\Z/2$ summand to $(B_\Sigma^{(d)})_{\tors}$ by the edge-parity argument of~\cite[Prop.~5.2, p.~58]{X}, giving $(B_\Sigma^{(d)})_{\tors} \cong (\Z/2)^{3d}$. For $(B_{YM}^{(d)})_{\tors}$, assign one mod-$2$ parity to each bar: $a_r$ on $0_r 3_{r+1}$, $b_r$ on $1_r 2_r$, $c_r$ on $4_r 5_r$, and $d_r$ on $6_r 7_r$ ($r \in \Z/d\Z$). Since every polygon has trivial monodromy (Lemma~\ref{lem:circuits}), a rational slot tuple with integral match differences yields one variable $v_P = (u_P, w_P) \in \Q^2/2\Z^2$ per polygon $P$, subject to the offset parity conditions of~\cite[pp.~58--59]{X}:
+\begin{itemize}
+\item \emph{Merged polygon $0_*$:} Each $4$-slot block $(0_r 3_r, 0_r 6_r, 5_r 7_r, 0_r 5_r)$ has cyclic offsets $(u_0, 2u_0+w_0, u_0+w_0, w_0)$ with required parities $(a_r, d_r, c_r, a_r)$. Integrality forces $u_0, w_0 \in \Z$, $u_0 \equiv w_0 \equiv a_r$, $d_r \equiv 2u_0 + w_0 \equiv a_r$, and $c_r \equiv u_0 + w_0 \equiv 0 \pmod{2}$ for every $r$. Thus $a_1 = \dots = a_d = d_1 = \dots = d_d =: a \in \Z/2$ and $c_1 = \dots = c_d = 0$, uniquely fixing $(u_0, w_0) \equiv (a, a) \pmod{2}$.
+\item \emph{Polygon $2_r$:} Offsets $(u, u+w, w)$ with parities $(b_r, d_r, c_r) = (b_r, a, 0)$ force $u, w \in \Z$, $w \equiv 0$, and $b_r \equiv u \equiv a \pmod{2}$.
+\item \emph{Polygon $3_r$:} Offsets $(u, w)$ with parities $(b_r, c_r) = (a, 0)$ uniquely fix $(u,w) \equiv (a, 0) \pmod{2}$.
+\item \emph{Polygon $1_r$:} Offsets $(u, u+2w)$ with parities $(a_{r-1}, b_r) = (a, a)$ force $u, w \in \Z$ with $u \equiv a \pmod{2}$, leaving $w_r \in \Z/2$ completely free for each $r = 1, \dots, d$.
+\end{itemize}
+Hence $(B_{YM}^{(d)})_{\tors}$ is freely parametrized by $(a; w_1, \dots, w_d) \in (\Z/2)^{d+1}$, all killed by $2$, proving~\eqref{eq:torsion}.
+
+(3)--(4) Slot descent, labeled collision templates, and the direct-sum projection $\pi_0$ depend solely on~\cite[Theorem~5.B \& Proposition~5.1]{X}, \cite[\S5, p.~71]{F}, and part~(1): vanishing of total charge in $\Gamma^{(d)}$ forces vanishing in $B_\Sigma^{(d)}$ and $B_Y^{(d)}$ (so by~\cite[Proposition~5.1, pp.~56--57]{X} the rooted tuple admits a balanced representative with zero incidence offsets at every slot) and therefore vanishing of every match charge by~(1). Taking invariants under all polygon and page sign actions recovers $(W^\circ[(0,\dots,0)])^{\mathrm{sign}} \simeq W^e$.
+\end{proof}
+
+\begin{theorem}[Vertical reduction on $X^{(d)}$, cf.~{\cite[Lemma~6.1 \& Theorem~6.8]{X}}]\label{thm:vertical}
+Over the coefficient ring $B$ of any separated system (one color or the separated ray $k[\tau]$), set $R^{(d)} := \bigotimes_{r=1}^d R_{Y_r}$ (tensor over $B$) for the vacuum algebra of $Y^{(d)} = \bigsqcup_{r=1}^d Y_r$, $K^{(d)} := \bigotimes_{r=1}^d K_{O_r}$ (tensor over $B$) for the core module of $\bigsqcup_{r=1}^d O_r$, and $N(X^{(d)})$ for the polygon-and-handle module obtained by evaluating all $2d$ knot exteriors at their pinned projective local systems and performing the cable, polygon, and match pairings on the localized vacuum categories. Let $W^{\red}(X^{(d)})$ denote the neutral sewing $W^e(X^{(d)})$ with individual vacuum denominators inverted (as in~\cite[Theorem~6.8]{X}). Then $W^{\red}(X^{(d)})$ admits a vacuum-preserving map
+\[
+W^{\red}(X^{(d)}) \longrightarrow W^{\clv}(X^{(d)}) := N(X^{(d)}) \otimes^L_{R^{(d)}} K^{(d)}
+\]
+commuting with scalar extensions and good reduction modulo $\ell$ in one color, and in characteristic zero commuting with $\tau=0$ specialization, expansion along the separated ray to one color (agreeing with neutral collision~\cite[Lemma~6.1]{X}), and simultaneous translation $\partial$ (\cite[Theorem~6.8, p.~77]{X}).
+\end{theorem}
+
+\begin{proof}
+All handle interchanges and knot-exterior augmentations (\cite[Lemmas~6.2--6.7]{X}) are strictly internal to the individual bars $0_r 3_{r+1}, 1_r 2_r, 4_r 5_r$ ($1 \le r \le d$), disjoint from the polygons and from $\bigsqcup_{r=1}^d O_r$. Applying~\cite[Proposition~6.5, Lemma~6.6, Lemma~6.3, and Lemma~6.7]{X} to all $2d$ knot bars and contracting the $d$ product-bar collars on $4_r 5_r$ yields the stated map verbatim by the proof of~\cite[Theorem~6.8, pp.~77--78]{X}.
+\end{proof}
+
+\section{The Polygon Module, Seam-Volume Eigenvalues, Multi-Filling Sewing, and Torus Detection}\label{sec:detection}
+
+We analyze $W^{\clv}(X^{(d)}) = N(X^{(d)}) \otimes^L_{R^{(d)}} K^{(d)}$ after ordinary localization (subscript $o$) and first-jet localization (subscript $f$, inverting $t_{e,1}$ at every slot $e$ in every color). Let $B = k$ for one color (char~$0$ or good odd char~$\ell$) and $B = k[\tau]$ ($|\tau| = (-2,2)$) for a finite set $I$ of moving colors on a separated ray in char~$0$.
+
+\subsection{Discrete Koszul matching ring and seam-volume eigenvalues}
+
+Let $J_m^{(d)}$ be the tensor of the $11d$ match jet rings, $J_{\pol}^{(d)}$ the tensor of the $3d+1$ polygon jet rings (with leg and joint ordinary denominators), $J_c^{(d)}$ the tensor of the $2d$ free cable match jet rings, and $S_H^{(d)}$ the arc algebra of the $3d$ classical handle spaces (two framed $\PGL_2$-elements per copy on $0_r 3_{r+1}, 1_r 2_r$, and one conjugacy class of an irreducible free pair on $4_r 5_r$, localized at a multiplicative set $\mathcal{D}_{\ext}$ of exterior pin denominators---including the $d-1$ external sign-sector sums $e_{0_r 3_{r+1}} + e_{0_1 3_2}$ ($2 \le r \le d$) selecting the positive external sign sector~\eqref{eq:Mplus-sign} scheme-theoretically, the triple-product sign tests $P_r + \tilde{c}_r x y_r$ on every bar $0_{r-1} 3_r$ (and the trace divisors $\widetilde{Y}_r C_r$ and $X_r x$), together with, in the identical-prime case of Proposition~\ref{prop:Mplus}(2b), the sheet-separation tests isolating $M_+^{(d),\pin}$). Write $x_{0_*} := x$ for the unsquared trace coordinate on polygon $0_*$.
+
+\begin{lemma}[Transverse all-order Koszul matching on $X^{(d)}$, cf.~{\cite[Lemma~10.1]{X}}]\label{lem:koszul}
+After adjoining finitely many additional exterior tests to $\mathcal{D}_{\ext}$ (preserved at good reduction $\ell$), the $9d$ handle matching equations in the $(12d+1)$-dimensional smooth ambient space have full Jacobian rank $9d$ at the pin (and full rank at every higher jet order), so the Koszul resolution is acyclic and the derived tensor product
+\[
+A(X^{(d)}) := J_{\pol}^{(d)} \otimes^L_{J_m^{(d)}} \bigl(S_H^{(d)} \otimes_B J_c^{(d)}\bigr)
+\]
+is discrete in $\delta = h + q$ and coincides with the ordinary tensor product. In each color, its order-zero chart is an open neighborhood of the pin in the smooth geometrically integral $(3d+1)$-fold $M_+^{(d),\pin} \times \Gm^{2d}$, and the corresponding factor of $A(X^{(d)})$ is its arc algebra with the remaining ordinary denominators inverted. All $3d+1$ squared polygon traces $t_{0_*}, t_{1_r}, t_{2_r}, t_{3_r}$ have nowhere-vanishing differential, $A(X^{(d)})$ is an integral domain, its slot first jets are nonzero divisors with $\partial t_{e,1} = 2 t_{e,2}$ nonzero divisors modulo $t_{e,1}$, and the unsquared external traces $x_{0_*}, X_r$ ($1 \le r \le d$) are regular functions of exterior squared readings and inverses in $\mathcal{D}_{\ext}$.
+\end{lemma}
+
+\begin{proof}
+At order zero in one color, the Fricke triple-product polarization of~\cite[Lemma~10.1, pp.~125--126]{X} expresses each handle commutator trace as a regular function of exterior squared readings and inverses in $\mathcal{D}_{\ext}$; inverting the $d-1$ external sign-sector sums $e_{0_r 3_{r+1}} + e_{0_1 3_2} \in \mathcal{D}_{\ext}$ ($2 \le r \le d$) forces $e_{0_1 3_2} = \dots = e_{0_d 3_1} = x$ scheme-theoretically, and inverting the triple-product sign tests $P_r + \tilde{c}_r x y_r \in \mathcal{D}_{\ext}$ on $0_{r-1} 3_r$ (with $X_r$ read on $1_r 2_r$ and $z_r$ on $4_r 5_r$ by division, as in~\cite[p.~126]{X}) then fixes $\tr(b_r) = y_r$, recovering~\eqref{eq:Mplus-eqs} scheme-theoretically. Diagonalizing the regular semisimple meridian on each of the $2d$ framed knot bars leaves one $\Gm$ framing parameter per knot bar ($\Gm^{2d}$ total), while $(X_r, x, Z_r)$ determines the irreducible free-pair class on $4_r 5_r$ uniquely. Thus the order-zero solution scheme is an open neighborhood of the pin in $M_+^{(d),\pin} \times \Gm^{2d}$, smooth and geometrically integral of dimension $(d+1)+2d = 3d+1$ by Proposition~\ref{prop:Mplus}(1)--(2).
+
+The $3d$ handles impose $9d$ matching equations in a smooth ambient space of dimension $9d + (3d+1) = 12d+1$; smoothness of the $(3d+1)$-dimensional solution locus forces the $9d \times (12d+1)$ Jacobian to have full row rank $9d$ (and rank $11d$ in $14d+1$ variables after adjoining the $2d$ cable variables). As in~\cite[p.~126]{X}, at every jet order $m \ge 1$ the higher-order matching equations are affine-linear in order-$m$ variables with block lower-triangular Jacobian of full row rank, so the Koszul complex resolving the diagonal is acyclic in positive degrees at every finite order. Passing to the filtered colimit proves discreteness and identifies $A(X^{(d)})$ with the localized arc algebra of the smooth geometrically integral $(3d+1)$-fold. Geometric integrality of every jet scheme implies $A(X^{(d)})$ is an integral domain, and nowhere-vanishing differentials yield regularity of first and second jets.
+\end{proof}
+
+\begin{theorem}[Polygon module $N_f(X^{(d)})$ and all-plus seam-volume eigenvalues, cf.~{\cite[Theorem~10.6]{X}}]\label{thm:polygon}
+Let $N = N(X^{(d)})$ and $N_f = N_f(X^{(d)})$ be the polygon vacuum modules after ordinary and first-jet localization. For each copy $r \in \{1,\dots,d\}$ and color $j \in I$, define the $r$-th seam-volume operator on $Y_r$ by
+\begin{equation}\label{eq:seam-vol}
+u^{(r)}_j := \frac{\prod_{s=0}^7 b_{s_r, j}}{\prod_{e \in \mathrm{slots}(Y_r)} t_{e, j}} \qquad (r = 1, \dots, d),
+\end{equation}
+where $b_{s_r, j}$ is the boundary-oriented free-leg torus product on seam $s_r$ of $Y_r$ (\cite[\S10.3 \& (10.1)]{X}), and let $N_f^{(+,\dots,+)}$ denote the simultaneous $+1$-eigenspace of $\{u^{(r)}_j\}_{1 \le r \le d,\; j \in I}$. For each cable bar $6_r 7_r$ in color $j \in I$, let $b_{j,r}^{\cab}$ be the cable-bar central generator of~\cite[\S10.3]{X} (satisfying $(b_{j,r}^{\cab})^2 = t_{0_*, j} t_{2_r, j}$) and set $v_{j,r} := b_{j,r}^{\cab}/(x_{0_*, j} X_{r,j})$ (so $v_{j,r}^2 = 1$). Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Both $N$ and $N_f$ have cohomology supported in $\delta \ge 0$.
+\item In one color (char~$0$ or good odd char~$\ell$), there is a length-zero injection $A_f(X^{(d)}) \hookrightarrow H_\delta^0 N_f$ sending $1$ to the vacuum and $t_{0_*}^m$ ($m \ge 0$) to $m$ opposite parallel pairs of $\widetilde{C_0}$ on cap $0_*$.
+\item In characteristic zero (for any finite nonempty color set $I$), $H_\delta^0 N_f$ is a good module over the joint slot ring $T_f^{(d)}$ (\cite[Definition~10.2]{X}), and the cable profile placements induce an isomorphism
+\begin{equation}\label{eq:profiles-N}
+\bigotimes_{j \in I} \bigotimes_{r=1}^d k[v_{j,r}]/(v_{j,r}^2 - 1) \xrightarrow{\;\sim\;} \ker\bigl(\partial \mid H^{0,0} N_f\bigr)
+\end{equation}
+sending $1$ to the vacuum.
+\item \emph{All-plus seam-volume sector.} On the one-color scalar image $A_f(X^{(d)})$ and on all cable profile placements in~\eqref{eq:profiles-N} (across any of the $2^{d-1}$ external sign sectors, for every copy $r \in \{1,\dots,d\}$ and every color $j \in I$, cf.~\cite[p.~133]{X}), the seam-volume involution acts by
+\[
+u^{(r)}_j = \frac{e_{0_r 3_{r+1}, j}\, e_{0_{r-1} 3_r, j}}{t_{0_*, j}}.
+\]
+In particular, on the positive matching chart $M_+^{(d)}$ (where $e_{0_r 3_{r+1}, j} = x_{0_*, j}$ for all $r$), every $u^{(r)}_j$ acts as $+1$ on $A_f(X^{(d)})$ and on all cable profiles in~\eqref{eq:profiles-N}; i.e., they lie in the simultaneous all-plus sector $N_f^{(+,\dots,+)}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(3) Write $N = P^{(d)} \otimes_{E_m^{(d)}} (Q_H^{(d)} \otimes_B R_c^{(d)})$ for the tensor of the $3d+1$ polygon vacuum algebras, $11d$ match algebras, $3d$ handle modules, and $d$ cable modules. In the normalized relative bar over $J_m^{(d)}$, the length-$s$ layer at handle filtration zero is $P_A^{(d)} \otimes_A (C_{m,A}^{(d)})^{\otimes_A s} \otimes_A R_{c,A}^{(d)}$, where $A = A(X^{(d)})$ is the discrete domain of Lemma~\ref{lem:koszul} and $C_m^{(d)} = \cofib(J_m^{(d)} \to E_m^{(d)})$. Applying~\cite[Theorem~8.5(1) \& Lemma~10.5]{X} factorwise gives relative bound $1$ for $C_m^{(d)}$ and $\cofib(J_{\pol}^{(d)} \to P^{(d)})$, and relative bound $0$ for $P^{(d)}$ and $R_c^{(d)}$. Hence every layer lies in $\delta \ge 0$, positive handle pieces have zero $H_\delta^0$, and the lowest cohomology comes from $V_s = (C_{m,A}^{(d)})^{\otimes_A s} \otimes_A R_{c,A}^{(d)}[s]$. In characteristic zero, at $s=0$ we have $H^{0,0} V_0 = A_{00} \otimes_k \bigotimes_{j,r} k[v_{j,r}]/(v_{j,r}^2 - 1)$ by~\cite[Lemma~10.5, p.~130]{X}, while in either permitted characteristic $A_f \hookrightarrow H_\delta^0 V_{0,f} \hookrightarrow H_\delta^0 N_f$ in one color by~\cite[Proposition~9.3]{X}. First-jet regularity (Lemma~\ref{lem:koszul}) in~\cite[Lemma~10.3]{X} makes $H_\delta^0 V_{s,f}$ a lattice generator (positive for $s>0$), proving goodness and reducing $\ker(\partial \mid H^{0,0} N_f)$ to length zero. Since zero-differential ordinary functions on the smooth geometrically integral $(3d+1)$-fold are constants in $k$, \eqref{eq:profiles-N} follows as in~\cite[pp.~132--133]{X}.
+
+(4) Suppressing the color index $j$, fix $r \in \{1,\dots,d\}$ and compute $\prod_{s=0}^7 b_{s_r}$ using~\cite[pp.~133--134]{X}. The untouched bars on copy $r$ give
+\[
+b_{1_r} b_{2_r} = t_{1_r} t_{2_r} t_{3_r}, \qquad b_{4_r} b_{5_r} = t_{0_*} t_{2_r} t_{3_r}, \qquad b_{6_r} b_{7_r} = (b_r^{\cab})^2 = t_{0_*} t_{2_r}.
+\]
+On the cross-wired seams, seam $0_r$ is the first face of bar $0_r 3_{r+1}$, giving $b_{0_r} = t_{0_*} e_{0_r 3_{r+1}}$, while seam $3_r$ is the second face of bar $0_{r-1} 3_r$, giving $b_{3_r} = t_{1_r} e_{0_{r-1} 3_r}$, so $b_{0_r} b_{3_r} = t_{0_*} t_{1_r}\, e_{0_r 3_{r+1}} e_{0_{r-1} 3_r}$. Multiplying all four pairs gives $\prod_{s=0}^7 b_{s_r} = t_{0_*}^3 t_{1_r}^2 t_{2_r}^3 t_{3_r}^2\, e_{0_r 3_{r+1}} e_{0_{r-1} 3_r}$. Meanwhile, the $11$ slots of $Y_r$ comprise $4$ slots on $0_*$ ($0_r 3_r, 0_r 6_r, 5_r 7_r, 0_r 5_r$), $2$ on $1_r$, $3$ on $2_r$, and $2$ on $3_r$, giving $\prod_{e \in \mathrm{slots}(Y_r)} t_e = t_{0_*}^4 t_{1_r}^2 t_{2_r}^3 t_{3_r}^2$. Dividing yields $u^{(r)}_j = e_{0_r 3_{r+1}, j} e_{0_{r-1} 3_r, j} / t_{0_*, j}$. On $M_+^{(d)}$, \eqref{eq:Mplus-sign} gives $e_{0_r 3_{r+1}, j} e_{0_{r-1} 3_r, j} = x_{0_*, j}^2 = t_{0_*, j}$, so $u^{(r)}_j = +1$ identically for all $r = 1,\dots,d$ and every color $j \in I$.
+\end{proof}
+
+\subsection{Multi-filling sewing, closed profiles, and torus detection}
+
+Set $W^{\fin}(X^{(d)}) := N_f(X^{(d)}) \otimes^L_{R_f^{(d)}} K_f^{(d)}$, where $R_f^{(d)} = \bigotimes_{r=1}^d R_{Y_r, f}$ and $K_f^{(d)} = \bigotimes_{r=1}^d K_{O_r, f}$. Each $O_r$ is an identical disjoint copy of the bundle $O$ of~\cite{X} with connected boundary $Y_r$, so the four-holed page estimates~\cite[Theorems~11.1 \& 12.2]{X} and seam-volume sign calculation~\cite[\S13.1, p.~166]{X} apply to each $O_r$ individually, placing $k_{O_r} \in K_{O_r, f}^+$ and hence $k_O := k_{O_1} \otimes \dots \otimes k_{O_d} \in K_f^{(+,\dots,+)}$.
+
+\begin{theorem}[Multi-filling sewing and closed profiles, cf.~{\cite[Thm.~13.1, Prop.~14.2, Thm.~15.2]{X}}]\label{thm:sewing}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Nonnegativity and scalar injection.} In one color (char~$0$ or good odd char~$\ell$) and on the separated ray, $W^{\fin}(X^{(d)})$ has cohomology supported in $\delta \ge 0$, and sewing with $k_O$ induces an injection $H_\delta^0 N_f^{(+,\dots,+)} \hookrightarrow H_\delta^0 W^{\fin}(X^{(d)})$. In particular, in one color $A_f(X^{(d)}) \hookrightarrow H_\delta^0 W^{\fin}(X^{(d)})$ is injective and the vacuum is nonzero.
+\item \emph{Closed horizontal profiles and integral specialization.} Put $\Omega := \{\pm 1\}^d$. In characteristic zero, for any finite nonempty color set $I$ on the separated ray, $\ker(\partial \mid H_\delta^0 W^{\fin}(X^{(d)}))$ vanishes in $q < 0$, and in bidegree $(0,0)$ the cable profile placements $v_{j,r} \otimes k_O$ identify it canonically with $k^{\Omega^I}$ (with vacuum $= 1$), Galois-equivariantly over $\overline{k}$ (fixing each $\omega \in \Omega$). Specialization at $\tau=0$ sends lattice profile representatives to independent one-color tensors, full collision restricts profiles along the diagonal $\Omega \to \Omega^I$, and enlarging the ordinary localization is injective on horizontal bidegree-$(0,0)$ classes and preserves profile coordinates. In one color over the good-reduction discrete valuation ring $\cO \subset k$ at $\ell$ (with $\Frac(\cO) = k$ and residue field $\kappa$), $H_\delta^0 W^{\fin}_{\cO}$ is torsion-free (as $H_\delta^{-1} W^{\fin}_\kappa = 0$), the sign indicators $e_\omega = 2^{-d} \prod_{r=1}^d (1 + \omega_r v_r)$ (where $v_r$ is the one-color cable involution) have integral representatives summing to the vacuum, and the vacuum survives in $H^{0,0} W^{\fin}_\kappa$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Apply the multi-factor induction inside the proof of~\cite[Theorem~13.1 \& Proposition~14.2, ``Sewing all the fillings'', pp.~171--173]{X} to the $d$ disjoint factors $K_{O_1}, \dots, K_{O_d}$ paired against the single coupled right $R_f^{(d)}$-module $N_f(X^{(d)})$. Crucially, while the statement of~\cite[Proposition~14.2]{X} is phrased for an external tensor product, its proof on p.~171 explicitly treats any nonnegative right module $X$ carrying simultaneous translation $\partial$ (which $N_f(X^{(d)})$ carries by Theorem~\ref{thm:vertical}) without assuming tensor factorization over $r = 1, \dots, d$: it requires solely that $H_\delta^{<0} X = 0$, that $H_\delta^0 X$ is good over $T_f^{(d)}$ (with regularity of first and second jets over the domain $A(X^{(d)})$), and that the vacuum and profiles lie in the all-plus sector $\chi = (+,\dots,+)$---all established in Lemma~\ref{lem:koszul} and Theorem~\ref{thm:polygon}.
+
+Specifically, for each $r$ we have the algebras $F'_r \to F_{1,r} \to F_{2,r} \to R_{Y_r}$ and $F'_r \to R_{\widehat{3},r} \to R_{Y_r}$ of~\cite[(13.1)]{X}, with central involutions $u^{(r)}_j$ splitting into $\chi_r \in \{\pm 1\}^I$ sectors. Fix $\chi = (\chi_1, \dots, \chi_d)$ and set $K^\chi = \bigotimes_{r=1}^d K_{O_r}^{\chi_r}$. For stages $V_r$ along $F_{1,r}^{\chi_r} \to R_{Y_r}^{\chi_r}$ ($V = \bigotimes_{r=1}^d V_r$):
+\begin{itemize}
+\item \emph{Base case ($V_r = F_{1,r}^{\chi_r} \simeq F'_r$ for all $r$):} Follow the lower path one copy $r=1,\dots,d$ at a time. Strictness of $F'_r \to R_{\widehat{3},r}$ preserves nonnegativity and is an isomorphism on $H_\delta^0$; tensoring with $K_{O_r}$ preserves nonnegativity and injects $H_\delta^0$ (identifying horizontal classes via $k_{O_r}$) by~\cite[Theorems~11.1 \& 12.2]{X} on the single factor $O_r$. Since $k_{O_r} \in K_{O_r}^+$, projecting to $\chi$ gives the $H_\delta^0$-injection (and horizontal isomorphism in $q \le 0$) when $\chi = (+,\dots,+)$, and zero horizontal classes in $q \le 0$ otherwise.
+\item \emph{Inductive step (advancing one factor $V_r \to V'_r$):} In the normalized relative bar for $X' \otimes_{V'} K^\chi$ over $V$, the length-$m$ layer pairs $K^\chi$ over $V$ with $Y_m = X' \otimes_V (V'/V)^{\otimes_V m}[m]$. Since $V'/V$ is the single-pant cofiber $V'_r/V_r$ tensored with the unchanged algebras on all other factors, \cite[Theorem~13.1]{X} gives nonnegativity of $Y_m$ for all $m \ge 0$ (proving~(1)), and in characteristic zero~\cite[Lemma~14.1]{X} applied letter-by-letter (using Lemma~\ref{lem:koszul}) shows $H_\delta^0 Y_m$ is positive for $m>0$, hence carries no horizontal classes in $q \le 0$ by~\cite[Lemma~10.3]{X}. Thus all horizontal classes in $q \le 0$ come from length zero.
+\end{itemize}
+Setting $V_r = R_{Y_r}^{\chi_r}$ and $X = N_f^\chi$ proves~(1) and the horizontal profile identification of~(2). Overlap compatibility, $\tau=0$ specialization, full collision, localization injectivity, and integral specialization over $\cO$ (where $H_\delta^{-1} W^{\fin}_\kappa = 0$ makes multiplication by a uniformizer injective on $H_\delta^0 W^{\fin}_{\cO}$) follow verbatim from~\cite[\S14.2, Cor.~15.1, \& Thm.~15.2]{X}.
+\end{proof}
+
+\begin{theorem}[Torus detection on $X^{(d)}$, cf.~{\cite[Theorem~1.2]{X}}]\label{thm:detection}
+Let $d \ge 2$, and let $X^{(d)} = X^{(d)}(\mathbf{p})$ be constructed with any prime tuple $\mathbf{p}$ and active knot characters satisfying Proposition~\ref{prop:Mplus} (either $2d$ distinct primes with distinct $\alpha_r^- \ne 2$, or identical pairs yielding $\Sigma_d(X_1, C_0)$). For each $j \ge 0$, let $c_j \in H^{0,0} V(X^{(d)})_{\C}$ be the lifted class of $j$ oppositely oriented parallel pairs of the core torus $\widetilde{C_0}$ of cap $0_*$ (with canonical bounding collar lifts inside cap $0_*$, and $c_0$ the vacuum). Then $\{c_j\}_{j \ge 0}$ are linearly independent over $\C$ in $H^{0,0} V(X^{(d)})_{\C}$.
+\end{theorem}
+
+\begin{proof}
+Work in one color over a characteristic-zero field extension containing the pin on $M_+^{(d),\pin}$. Combining Theorems~\ref{thm:width}, \ref{thm:vertical}, and~\ref{thm:sewing}(1) with Proposition~\ref{prop:charges}(4) gives
+\begin{equation}\label{eq:detect-chain}
+H^{0,0} V(X^{(d)}) \longrightarrow H^{0,0} W^{\fin}(X^{(d)}) \;\hookleftarrow\; (A_f(X^{(d)}))_{00}.
+\end{equation}
+Because each $c_j$ and its bounding collar lift are supported strictly inside $\Int(\text{cap } 0_*)$, every cut along $Y^{(d)}$ and along the $3d$ Heegaard pages sees the empty link with trivial lift. Thus $c_j$ lies at width zero and in $W^e(X^{(d)})$, where~\cite[Theorem~1.1(4)]{F} evaluates it as the $j$-th power of the paired torus insertion on polygon $0_*$. Vertical reduction acts away from cap $0_*$ and preserves units, so by Theorem~\ref{thm:polygon}(2) the image of $c_j$ in $H^{0,0} W^{\fin}(X^{(d)})$ coincides with the image of $t_{0_*}^j \in (A_f(X^{(d)}))_{00}$ paired with $k_O$. By Lemma~\ref{lem:koszul}, $t_{0_*}$ has nowhere-vanishing differential on the smooth geometrically integral $(3d+1)$-fold chart, so $t_{0_*}$ is transcendental over the constant field and $\{t_{0_*}^j\}_{j \ge 0}$ are linearly independent in the domain $A_f(X^{(d)})$. Injectivity of the right-hand arrow in~\eqref{eq:detect-chain} proves linear independence of $\{c_j\}_{j \ge 0}$ in $H^{0,0} V(X^{(d)})_{\C}$.
+\end{proof}
+
+\section{Ordinary Skein Lasagna Evaluation, Non-Splitting, and Proof of Theorem~\texorpdfstring{\ref{thm:A}}{A}}\label{sec:nonsplitting}
+
+For a closed connected oriented smooth $4$-manifold $X$, let $X^\circ := X \setminus \Int(B^4)$ be its coordinate puncture with $\partial X^\circ = S^3$, and denote by $P(X) := K^{\lifted}_{X^\circ}(e)$ the lifted evaluation complex of~\cite[\S1.5]{F} on $X^\circ$ with the empty link $e$ and its constant boundary lift on $S^3$ (and $P(X)^{\un} := K^{\un}_{X^\circ}(e)$ its unlifted counterpart).
+
+\begin{proposition}[Evaluation map on $\alpha = 0$ skein lasagna modules]\label{prop:ev}
+Let $X$ be a closed connected oriented smooth $4$-manifold with $H^1(X;\Z) = 0$. Working with the mirrored-movie functor and minus-writhe shift conventions of~\cite[\S2.2, p.~26]{F}---whose grading and mirror conventions match those of~\cite[\S\S3.1--3.2]{SZ24} and~\cite[\S2.3]{RW24}, and whose signed ball evaluation is identified with~\cite{MWW22} in~\cite[\S2.2, p.~27]{F}---for each chosen decomposition of $X$ (resp.\ $X^\circ$), \cite[Theorem~1.1(4)]{F} induces $\C$-linear maps
+\[
+\ev_X : \cS_0^2(X; \emptyset, 0)_{(0,0)} \otimes_{\Q} \C \longrightarrow H^{0,0} V(X)_{\C}, \qquad
+\ev_{X^\circ} : \cS_0^2(X^\circ; \emptyset, 0)_{(0,0)} \otimes_{\Q} \C \longrightarrow H^{0,0} P(X)_{\C},
+\]
+intertwined by the (non-canonical) change-of-decomposition equivalences of~\cite[Theorem~1.1]{F} under orientation-preserving diffeomorphisms. These maps send the empty filling $[\emptyset]$ to the vacuum, and for any normally framed nullhomologous embedded torus $T \subset X$ (resp.\ $T \subset \Int(X^\circ)$) and every integer $j \ge 0$, send $j$ oppositely oriented parallel pairs of $T$ to the lifted torus-pair class $c_j(T)$ equipped with its canonical bounding collar lifts.
+\end{proposition}
+
+\begin{proof}
+In~\cite[\S1, p.~5 \& \S2.2, pp.~26--27]{F}, the ordinary framed oriented $\mathfrak{gl}_2$ skein lasagna module of~\cite{MWW22} is evaluated using the signed equivariant tangle movie functor on mirrored diagrams with the minus-writhe shift and dotted cobordism bidegree $(0, -\chi + 2\,\#\text{dots})$. Its grading and mirror conventions match those of~\cite[\S\S3.1--3.2, pp.~15--18]{SZ24} and~\cite[\S2.3, pp.~12--13]{RW24} over $\Q$, while its signed functoriality is identified directly with the ball evaluation of~\cite{MWW22} in~\cite[\S2.2, p.~27]{F}.
+
+Let $(\Sigma, \{B_a^4\}, \{v_a\})$ be an ordinary skein lasagna filling of $X$ in homology class $0 \in H_2(X;\Z)$ and bidegree $(0,0)$. Since $[\Sigma]=0$ and $H^2(B_a^4, \partial B_a^4;\Z) = H^3(B_a^4, \partial B_a^4;\Z) = 0$, its integral Thom cocycle $c : X \to K(\Z,2)$ is nullhomotopic. The space of nullhomotopies (lifts) of $c$ is a torsor for $\Omega \Map(X, K(\Z,2))$, whose set of path components is $\pi_1 \Map(X, K(\Z,2)) \cong H^1(X;\Z) = 0$. Hence every $\alpha=0$ filling has a nonempty, path-connected space of lifts, yielding a unique cohomology class in $H^{0,0} V(X)_{\C}$ by~\cite[Theorem~1.1(4)]{F}. (On $X^\circ$, since $X$ is connected, $H^0(X^\circ,\partial X^\circ;\Z) = 0$ and $H^1(X^\circ,\partial X^\circ;\Z) \cong H^1(X;\Z) = 0$, so the space of lifts extending the constant lift on $\partial X^\circ = S^3$ is contractible.)
+
+Under any $4$-ball substitution inside an embedded ball $B^4 \subset X$, the global homology class $\alpha=0$ is preserved, and by~\cite[\S1.5, p.~19]{F} the space of extensions of a prescribed boundary lift over $B^4$ is contractible ($\Omega^4 K(\Z,2) \simeq *$). Ambient isotopy and multilinearity are likewise respected by~\cite[Theorem~1.1(4)]{F}, so evaluation descends to $\ev_X$ (and $\ev_{X^\circ}$), intertwined by the change-of-decomposition equivalence under any orientation-preserving diffeomorphism.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Let $X^{(d)} = X^{(d)}(\mathbf{p})$ be any manifold satisfying Proposition~\ref{prop:Mplus} (including the symmetric branched cover $\Sigma_d(X_1, C_0)$ of Remark~\ref{rem:branched}). By Theorem~\ref{thm:freedman}, $X^{(d)}$ is a closed connected oriented smooth spin $4$-manifold homeomorphic to $\#^{d-1}(S^2 \times S^2)$.
+
+(1) By Theorem~\ref{thm:pi1}(2)--(3), $H^1(X^{(d)};\Z) = 0$ and $[\widetilde{C_0}] = 0 \in H_2(X^{(d)};\Z)$. Applying Proposition~\ref{prop:ev} gives $\ev_{X^{(d)}} : \cS_0^2(X^{(d)};\emptyset,0)_{(0,0)} \otimes_{\Q} \C \to H^{0,0} V(X^{(d)})_{\C}$ sending the $j$-th parallel torus-pair filling to $c_j$. By Theorem~\ref{thm:detection}, $\{c_j\}_{j \ge 0}$ are linearly independent over $\C$; hence the ordinary torus-pair fillings are linearly independent over $\Q$, and $\dim_{\Q} \cS_0^2(X^{(d)};\emptyset,0)_{(0,0)} = \infty$.
+
+(2) By Sullivan--Zhang~\cite[Corollary~1.2]{SZ24} (and independently Ren--Willis~\cite[Theorem~1.4]{RW24}), $\cS_0^2(S^2 \times S^2; \emptyset, \alpha) = 0$ for every $\alpha \in H_2(S^2 \times S^2;\Z)$. By the connected-sum K\"unneth theorem of Manolescu--Neithalath~\cite[Theorem~1.4 \& Corollary~7.3]{MN22} over $\Q$ (cf.~\cite[Proposition~2.4]{RW24}), for every closed oriented smooth $4$-manifold $N$,
+\[
+\cS_0^2\bigl((S^2 \times S^2) \# N; \emptyset\bigr) \cong \cS_0^2(S^2 \times S^2; \emptyset) \otimes_{\Q} \cS_0^2(N; \emptyset) = 0.
+\]
+Since $\cS_0^2(X^{(d)};\emptyset,0)_{(0,0)} \ne 0$ by~(1), $X^{(d)}$ cannot be diffeomorphic to $(S^2 \times S^2) \# N$ for any closed oriented smooth $4$-manifold $N$. Taking $N = (\#^{d-2}(S^2 \times S^2)) \# \Sigma$ (with $\#^{0}(S^2 \times S^2) := S^4$) shows $X^{(d)} \not\cong_{\mathrm{diff}} (\#^{d-1}(S^2 \times S^2)) \# \Sigma$ for every smooth homotopy $4$-sphere $\Sigma$, and in particular $X^{(d)}$ is exotic.
+
+(3) If a knot trace $X_n(K)$ with $n \ge -\TB(-K)$ admitted an orientation-preserving smooth embedding into $X^{(d)}$, then Ren--Willis~\cite[Theorem~1.4]{RW24} would force $\cS_0^2(X^{(d)};\emptyset) = 0$, contradicting~(1). In particular, since $\TB(-U) = -1$, no smoothly embedded $2$-sphere $S \subset X^{(d)}$ can have self-intersection $n = S \cdot S \ge 1 = -\TB(-U)$ (its closed tubular neighborhood being orientation-preservingly diffeomorphic to $X_n(U)$; cf.~\cite[Example~3.2]{RW24}). Finally, if smoothly embedded $2$-spheres $S, T \subset X^{(d)}$ satisfied $S \cdot S = 0$ and met transversely in a single point $|S \cap T| = 1$, orienting them so $S \cdot T = +1$ and resolving the intersections of $k > \max(0, -T \cdot T / 2)$ parallel copies of $S$ with $T$ would yield a smoothly embedded $2$-sphere of self-intersection $2k + T \cdot T > 0$, a contradiction.
+\end{proof}
+
+\section{Countably Infinitely Many Smoothings and Proof of Theorem~\texorpdfstring{\ref{thm:B}}{B}}\label{sec:infinitely}
+
+Fix an integer $d \ge 2$. To distinguish infinitely many manifolds $X^{(d)}_1, X^{(d)}_2, \dots$ from one another, we adapt the color-collision and mod-$\ell$ Heegaard-twist transfer method of~\cite[\S\S5, 7]{M} to $H_2(X^{(d)};\Z) \cong \Z^{2d-2} \ne 0$.
+
+\subsection{Lifts, homological decoupling, and direct vacuum vanishing on \texorpdfstring{$X^{(d)}_*$}{X(d)*}}
+
+We first record the $H_2 \ne 0$ refinement of~\cite[Lemma~6.6]{F} for compact $4$-manifolds with nonempty boundary satisfying $H^0 = H^1 = 0$.
+
+\begin{lemma}[Forgetting lifts when $H^0 = H^1 = 0$, cf.~{\cite[Lemma~6.6]{F}}]\label{lem:forget-lift}
+Let $M$ be a compact connected oriented smooth $4$-manifold with nonempty boundary $\partial M$ such that $H^0(M,\partial M;\Z) = 0$ and $H^1(M,\partial M;\Z) = 0$. Let $e$ be the empty link on $\partial M$ with its constant lift. Over $\Lambda = \Z[1/b_0]$ of~\cite[\S2.5]{F} and after any scalar extension (for one color, any finite set $I$ of separated colors with one lift per color group, or on the separated lattice), the unlifted evaluation $K^{\un}_M(e)$ splits canonically as a direct sum indexed by relative cocycle classes $\alpha \in H^2(M,\partial M;\Z)$ (or $\underline{\alpha} \in H^2(M,\partial M;\Z)^I$):
+\[
+K^{\un}_M(e) \simeq \bigoplus_{\alpha \in H^2(M,\partial M;\Z)} K^{\un}_{M,\alpha}(e),
+\]
+and forgetting lifts induces a quasi-isomorphism onto the zero-class direct summand:
+\begin{equation}\label{eq:forget-split}
+\mathrm{forget} : K^{\lifted}_M(e) \xrightarrow{\;\sim\;} K^{\un}_{M,0}(e) \hookrightarrow K^{\un}_M(e),
+\end{equation}
+intertwining the action of lifted boundary arrows with that of their images under forgetting, as well as the weight comparisons and collisions of~\cite[Proposition~3.5]{F} (preserving zero classes or summing classes at collision, cf.~\cite[Lemma~6.6, p.~82]{F}). In particular, this holds for:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item the coordinate puncture $M = (X^{(d)}(\mathbf{K}))^\circ = X^{(d)}(\mathbf{K}) \setminus \Int(B^4)$ for any $d \ge 2$ and any $2d$-tuple of knots $\mathbf{K}$; and
+\item every knot-exterior piece $M = N_{r,a} = S^1 \times E(K_a^{(r)})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Follow the proof of~\cite[Lemma~6.6, pp.~82--83]{F} verbatim. Decompose $M$ (without $4$-handles, as $\partial M \ne \emptyset$) into product pieces with nonempty boundary on every gluing $3$-face. Gluing cocycle extensions across an unlifted bar word produces a map in $\Map_*(M/\partial M, K(\Z,2))$ whose component $\alpha \in H^2(M,\partial M;\Z)$ is preserved by disk substitutions and bar differentials, giving the direct-sum splitting. On the $\alpha = 0$ summand, the space of nullhomotopies extending the constant boundary lift is a torsor for $\Omega \Map_*(M/\partial M, K(\Z,2)) \simeq \Map_*(M/\partial M, K(\Z,1))$, which is contractible because $\pi_0 = H^1(M,\partial M;\Z) = 0$ and $\pi_1 = H^0(M,\partial M;\Z) = 0$. Cutting and pasting the global nullhomotopy therefore identifies the $\alpha=0$ unlifted bar words with the lifted bar words, yielding~\eqref{eq:forget-split} (and similarly for products of color groups).
+
+By Poincar\'e--Lefschetz duality, $H^0(M,\partial M;\Z) \cong H_4(M;\Z) = 0$ and $H^1(M,\partial M;\Z) \cong H_3(M;\Z)$. For $M = (X^{(d)}(\mathbf{K}))^\circ$, $H_3(M;\Z) \cong H_3(X^{(d)}(\mathbf{K});\Z) = 0$ since $\pi_1(X^{(d)}(\mathbf{K}))=1$; for $M = S^1 \times E(K)$, $H_2(E(K)) = H_3(E(K)) = 0$ gives $H_3(S^1 \times E(K)) = 0$ by K\"unneth.
+\end{proof}
+
+\begin{lemma}[Mayer--Vietoris decoupling of Heegaard pages]\label{lem:decoupling}
+For any $d \ge 2$ and any $2d$-tuple of knots $\mathbf{K}$, let $X^\circ = (X^{(d)}(\mathbf{K}))^\circ = X^{(d)}(\mathbf{K}) \setminus \Int(B^4)$, with $B^4 \subset \Int(O_1)$ disjoint from all $2d$ knot exteriors, and let $U = \bigsqcup_{r,a} N_{r,a} \subset \Int(X^\circ)$ be the disjoint union of the $2d$ knot exteriors $N_{r,a} = S^1 \times E(K_a^{(r)})$. Choose a closed Heegaard surface $\Sigma_{r,a} \subset \Int(E(K_a^{(r)}))$ splitting $E(K_a^{(r)})$ into a handlebody $H_{r,a}$ and a compression body $C_{r,a}$ (\cite[\S7.2]{M}), and set $Y_{\Heeg} := \bigsqcup_{r,a} (S^1 \times \Sigma_{r,a})$, $H_{\Heeg} := \bigsqcup_{r,a} (S^1 \times H_{r,a})$, and $B_{\Heeg} := X^\circ \setminus \Int(H_{\Heeg})$, so $X^\circ = H_{\Heeg} \cup_{Y_{\Heeg}} B_{\Heeg}$. Then the Mayer--Vietoris connecting homomorphism $\partial_{\mathrm{MV}} : H_2(X^\circ;\Z) \to H_1(Y_{\Heeg};\Z)$ vanishes identically, and hence
+\begin{equation}\label{eq:mv-zero}
+\ker\Bigl(H_1(Y_{\Heeg};\Z) \longrightarrow H_1(H_{\Heeg};\Z) \oplus H_1(B_{\Heeg};\Z)\Bigr) = 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By excision and Poincar\'e--Lefschetz duality on each $N_{r,a}$ (whose $H_1(N_{r,a};\Z) \cong \Z^2$ is torsion-free, so $\Ext^1_{\Z}(H_1(N_{r,a}),\Z)=0$),
+\[
+H_2(X^\circ, X^\circ \setminus \Int(U);\Z) \cong \bigoplus_{r,a} H_2(N_{r,a}, \partial N_{r,a};\Z) \cong \bigoplus_{r,a} H^2(N_{r,a};\Z) \cong \bigoplus_{r,a} \Hom\bigl(H_2(N_{r,a};\Z), \Z\bigr).
+\]
+Under this identification, the map $H_2(X^\circ;\Z) \to H_2(X^\circ, X^\circ \setminus \Int(U);\Z)$ sends $\beta \in H_2(X^\circ;\Z) \cong H_2(X^{(d)}(\mathbf{K});\Z)$ to the tuple of intersection pairings $\gamma \mapsto \beta \cdot i_*(\gamma)$ for $\gamma \in H_2(N_{r,a};\Z)$. By Theorem~\ref{thm:pi1}(4), $i_* = 0$, so this map vanishes identically. Exactness of $H_2(X^\circ \setminus \Int(U)) \to H_2(X^\circ) \to H_2(X^\circ, X^\circ \setminus \Int(U))$ implies that $H_2(X^\circ \setminus \Int(U);\Z) \to H_2(X^\circ;\Z)$ is surjective. Since $X^\circ \setminus \Int(U) \subset B_{\Heeg}$, the map $H_2(B_{\Heeg};\Z) \to H_2(X^\circ;\Z)$ is surjective, forcing $\partial_{\mathrm{MV}} = 0$ in the Mayer--Vietoris sequence for $X^\circ = H_{\Heeg} \cup_{Y_{\Heeg}} B_{\Heeg}$ and proving~\eqref{eq:mv-zero}.
+\end{proof}
+
+\begin{lemma}[Direct vacuum vanishing on the untwisted puncture $(X^{(d)}_*)^\circ$]\label{lem:vac-vanish}
+Let $X^{(d),\circ}_* := X^{(d)}_* \setminus \Int(B^4)$ be the coordinate puncture of the untwisted manifold $X^{(d)}_*$ (with $B^4 \subset \Int(O_1)$ disjoint from all $2d$ knot exteriors and from $S_1 \cup S_2$ of Theorem~\ref{thm:plumbing}), with lifted and unlifted evaluation complexes $P(X^{(d)}_*) = K^{\lifted}_{X^{(d),\circ}_*}(e)$ and $P(X^{(d)}_*)^{\un} = K^{\un}_{X^{(d),\circ}_*}(e)$ and vacuum classes $[\vac_{P_*}]$, $[\vac_{P_*}^{\un}]$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Over $\C$, $[\vac_{P_*}] = 0 \in H^{0,0} P(X^{(d)}_*)_{\C}$ and $[\vac_{P_*}^{\un}] = 0 \in H^{0,0} P(X^{(d)}_*)^{\un}_{\C}$.
+\item There is a finite set $\cB_*(d)$ of primes (containing all prime divisors of $b_0$ and depending only on $d$) such that for every field $k$ over $\Lambda = \Z[1/b_0]$ of prime characteristic $\ell \notin \cB_*(d)$ (as well as characteristic $0$),
+\begin{equation}\label{eq:vac-modl}
+[\vac_{P_*}] = 0 \in H^{0,0} P(X^{(d)}_*)_k \qquad \text{and} \qquad [\vac_{P_*}^{\un}] = 0 \in H^{0,0} P(X^{(d)}_*)^{\un}_k.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By Theorem~\ref{thm:plumbing}, there is a smooth embedding $\iota : U_0 := (S^2 \times S^2)^\circ \hookrightarrow \Int(X^{(d),\circ}_*)$. By Sullivan--Zhang~\cite[Corollary~1.2 \& p.~24]{SZ24} (applied to the punctured manifold $U_0$, see also~\cite[\S1, p.~3]{SZ24} and~\cite[Proposition~2.3]{RW24}), $\cS_0^2(U_0;\emptyset,0) = 0$ over $\Q$. Pushing fillings forward along $\iota$ yields $\iota_* : \cS_0^2(U_0;\emptyset,0) \to \cS_0^2(X^{(d),\circ}_*;\emptyset,0)$ sending $[\emptyset_{U_0}] \mapsto [\emptyset_{X^{(d),\circ}_*}]$; hence $[\emptyset_{X^{(d),\circ}_*}] = 0$ in $\cS_0^2(X^{(d),\circ}_*;\emptyset,0)$. (Independently, $X^{(d),\circ}_*$ contains the $+2$-framed $2$-sphere $S_1 \# S_2$, giving $\cS_0^2(X^{(d),\circ}_*;\emptyset,0)=0$ directly by~\cite[Theorem~1.4]{RW24}.) Applying the $\C$-linear map $\ev_{X^{(d),\circ}_*}$ of Proposition~\ref{prop:ev} gives $[\vac_{P_*}] = \ev_{X^{(d),\circ}_*}([\emptyset_{X^{(d),\circ}_*}]) = 0$ in $H^{0,0} P(X^{(d)}_*)_{\C}$, and forgetting lifts gives $[\vac_{P_*}^{\un}] = 0$.
+
+(2) Repeat the denominator-clearing argument of~\cite[Theorem~6.9, p.~86]{F}: $P(X^{(d)}_*)_\Lambda$ and the vacuum cycle $\vac_{P_*}$ are defined over $\Lambda = \Z[1/b_0]$. By~(1) and faithful flatness of $\Frac(\Lambda) \hookrightarrow \C$, $[\vac_{P_*}]$ vanishes over $\Frac(\Lambda)$, so by flatness of localization some nonzero integer $N_*(d)$ annihilates $[\vac_{P_*}]$ in $H^{0,0}(P(X^{(d)}_*)_\Lambda)$. Letting $\cB_*(d)$ be the set of prime divisors of $b_0 N_*(d)$, $\vac_{P_*}$ becomes a coboundary over $\Lambda[1/N_*(d)]$, and base change carries the bounding primitive to every field $k$ of prime characteristic $\ell \notin \cB_*(d)$ (or characteristic $0$), giving~\eqref{eq:vac-modl}.
+\end{proof}
+
+\subsection{Donor trace classes and mod-\texorpdfstring{$\ell$}{l} transfer of the vanishing vacuum}
+
+For an odd prime $p \ge 5$, recall from~\cite[Lemma~3.1]{X} and~\cite[\S5.1 \& Lemma~7.1]{M} the set of allowed squared traces of the companion braid axis $A \in \pi_1 E(K(p))$,
+\[
+D_p := \{4\} \cup \{2 + \zeta_p^s + \zeta_p^{-s} : 1 \le s \le (p-1)/2\} \subset \overline{\Q},
+\]
+and the spectral idempotent $e_4 = F_p(\upsilon)/p \in \Z[1/p][\upsilon]$ ($F_p \in \Z[X]$, $F_p(4)=p$) selecting the inactive value $\upsilon = t_A t_{A^{-1}} = 4$. For a $2d$-tuple $\mathbf{p} = (p_{r,a})_{1 \le r \le d,\; a \in \{0,1\}}$ of odd primes $p_{r,a} \ge 5$ and any characteristic-zero field $k$ containing all $p_{r,a}$-th roots of unity (so $D_{p_{r,a}} \subset k$), set
+\[
+D_{\mathbf{p}} := \prod_{r=1}^d \prod_{a \in \{0,1\}} D_{p_{r,a}}, \qquad \cA_{\mathbf{p}, k} := \Fun(D_{\mathbf{p}}, k),
+\]
+with $a_0 := (4,\dots,4) \in D_{\mathbf{p}}$ the all-inactive tuple and $1_a \in \cA_{\mathbf{p}, k}$ the indicator of $a \in D_{\mathbf{p}}$. Denote by $F_X : P_I(X) \to V_I(X)$ the $4$-ball capping map of~\cite[\S4.3, pp.~10--11]{M} (induced by gluing~\cite[Theorem~1.1(4) \& \S6.5]{F}) filling the coordinate puncture $S^3 = \partial X^\circ$ with $B^4$, and by $\nabla_i$ the $i$-th color weight-translation derivative of~\cite[\S3]{F}.
+
+\begin{proposition}[Donor trace classes on $X^{(d)}(\mathbf{p})$, cf.~{\cite[Proposition~7.3]{M}}]\label{prop:donor-classes}
+Let $X = X^{(d)}(\mathbf{p})$ ($p_{r,a} \ge 5$), and work over a characteristic-zero field $k$ containing all $p_{r,a}$-th roots of unity. For any finite nonempty ordered set $I$ of separated colors and inputs $f_i \in \cA_{\mathbf{p}, k}$ ($i \in I$), inserting the interpolation polynomials in the paired opposite axis tori $\upsilon_{r,a} = t_{A_{r,a}} t_{A_{r,a}^{-1}}$ (with canonical bounding collar lifts) inside the $2d$ disjoint knot exteriors $N_{r,a} = S^1 \times E(K(p_{r,a})) \subset X^\circ$ defines lifted classes
+\[
+w_{\mathbf{p}}\bigl((f_i)_{i \in I}\bigr) \in H^{0,0} P_I(X), \qquad \bar{w}_{\mathbf{p}}\bigl((f_i)_{i \in I}\bigr) := F_X\Bigl(w_{\mathbf{p}}\bigl((f_i)_{i \in I}\bigr)\Bigr) \in H^{0,0} V_I(X)
+\]
+such that:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $w_{\mathbf{p}}$ and $\bar{w}_{\mathbf{p}}$ are affine horizontal ($\nabla_i = 0$ and invariant under uniform shift of weights), equivariant under simultaneous permutation of colors and inputs, and omit any color with input $1$ (sending the empty list to the vacuum).
+\item Under any surjective color collision $\pi : I \twoheadrightarrow J$, $w_{\mathbf{p}}((f_i)_{i \in I}) \mapsto w_{\mathbf{p}}\bigl((\prod_{\pi(i)=j} f_i)_{j \in J}\bigr)$, and similarly for $\bar{w}_{\mathbf{p}}$.
+\item Along a ray of distinct slopes, $w_{\mathbf{p}}$ and $\bar{w}_{\mathbf{p}}$ admit compatible horizontal lattice lifts specializing at $\tau=0$ to $\bigotimes_{i \in I} w_{\mathbf{p}}(f_i)$ (resp.\ $\bigotimes_{i \in I} \bar{w}_{\mathbf{p}}(f_i)$).
+\item In one color, the all-inactive class $z_{\mathbf{p}} := w_{\mathbf{p}}(1_{a_0}) \in H^{0,0} P(X)$ (and $\bar{z}_{\mathbf{p}} := F_X(z_{\mathbf{p}}) \in H^{0,0} V(X)$) is defined integrally over every discrete valuation ring $\cO$ over $\Lambda = \Z[1/b_0]$ in which $\prod_{r,a} p_{r,a}$ is invertible (an \emph{allowed DVR} in the sense of~\cite[\S2.5]{F}), via $F_{p_{r,a}}(\upsilon_{r,a})/p_{r,a}$ in each $N_{r,a}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Inside each individual knot exterior $N_{r,a}$, the paired opposite tori carry canonical trivial lifts, defining classes in $H^{0,0} K^{\lifted}_{N_{r,a},I}(e)$. By Lemma~\ref{lem:forget-lift}(2), forgetting lifts identifies $K^{\lifted}_{N_{r,a},I}(e)$ equivalently with the $(0,\dots,0)$-summand of $K^{\un}_{N_{r,a},I}(e)$, compatibly with all weight comparisons, collisions, and lattice specializations (\cite[Proposition~3.5]{F}). It therefore suffices to check~(1)--(3) on each $N_{r,a}$ in $K^{\un}_{N_{r,a},I}(e)$, where they follow verbatim by the idempotent-rigidity proof of~\cite[Proposition~7.3, pp.~28--29]{M} on the open Heegaard page $S^1 \times Q_{r,a}$ of $N_{r,a}$. Gluing the $2d$ disjoint pieces $N_{r,a}$ into $X^\circ \setminus \bigsqcup \Int(N_{r,a})$ (inserting the vacuum on the complement), extending multilinearly from pure tensors to $\cA_{\mathbf{p}, k} = \bigotimes_{r,a} \Fun(D_{p_{r,a}}, k)$, and applying the ball-filling map $F_X : P_I(X) \to V_I(X)$ transfers~(1)--(3) to $P_I(X)$ and $V_I(X)$. Property~(4) follows immediately from~\cite[Lemma~7.1]{M}.
+\end{proof}
+
+\begin{proposition}[Mod-$\ell$ vanishing of the all-inactive donor class, cf.~{\cite[Lemma~7.4 \& Proposition~7.5]{M}}]\label{prop:modl-vanish}
+Fix an odd prime $\ell \notin \cB_*(d)$ (in particular $\ell \nmid b_0$) at which the signed disk and sweep comparisons of~\cite{F,X} and the untwisted vanishing~\eqref{eq:vac-modl} hold. For each $n \ge 1$, let $\mathbf{p}_n = (p_{n,r,a})_{1 \le r \le d,\; a \in \{0,1\}}$ be a $2d$-tuple of odd primes $p_{n,r,a} \ge 5$ distinct from $\ell$, and put $m_{n,r,a} := (p_{n,r,a}-1)/2$ (so $X^{(d)}(\mathbf{p}_n)$ is obtained from $X^{(d)}_*$ by $4d$ Heegaard Dehn twists---two surgery circles of exponents $m_{n,r,a}$ and $-4 m_{n,r,a}$ on each of the $2d$ knot-exterior Heegaard surfaces $\Sigma_{r,a}$, as in~\cite[\S3.3 \& \S7.2]{M}). If
+\begin{equation}\label{eq:val-inf}
+\min_{\substack{1 \le r \le d \\ a \in \{0,1\}}} v_\ell(m_{n,r,a}) \longrightarrow \infty \qquad (n \to \infty),
+\end{equation}
+then for all sufficiently large $n$, the all-inactive class vanishes directly over $\F_\ell$ (and hence over every field $\kappa$ of characteristic $\ell$):
+\begin{equation}\label{eq:z-vanish}
+z_{\mathbf{p}_n} = 0 \in H^{0,0} P(X^{(d)}(\mathbf{p}_n))_{\F_\ell} \qquad \text{and} \qquad \bar{z}_{\mathbf{p}_n} = F_{X^{(d)}(\mathbf{p}_n)}(z_{\mathbf{p}_n}) = 0 \in H^{0,0} V(X^{(d)}(\mathbf{p}_n))_{\F_\ell}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Work over $\F_\ell$ in the unlifted one-color theory. Inside each of the $2d$ unknot exteriors $E(K(1))_{r,a}$, choose a closed Heegaard surface $\Sigma_{r,a}$ containing its two nullhomotopic surgery circles (companion braid axis and small meridian) with their prescribed surface framings (\cite[\S3.3 \& \S7.2]{M}). Removing a disk disjoint from the surgery circles and drilling through the compression body produces open pages $Q_{r,a}$ and handlebodies $M_{r,a,-}, M_{r,a,+}$, defining the $2d$-exterior complex
+\[
+P_{\mathbf{p}} := \bigotimes_{r=1}^d \bigotimes_{a \in \{0,1\}} \Bigl(C_{r,a,-} \otimes^L_{B_{r,a}} C_{r,a,+}\Bigr)
+\]
+and the disk-filling and pasting comparison $j_{\mathbf{p}} : P_{\mathbf{p}} \to P(X^{(d)}(\mathbf{p}))^{\un}$ preserving the vacuum and intertwining the $4d$ Dehn twists (with exponents $m_{n,r,a}$ and $-4m_{n,r,a}$). By~\cite[Lemma~7.2]{M} applied factorwise, the trace-diagram surjection $\rho_{\mathbf{p}} : \bigotimes_{r,a} R_{\F_\ell}(\pi_1 E(K(p_{r,a}))) \twoheadrightarrow H^{0,0} P_{\mathbf{p}}$ is injective on the simultaneous inactive factor $(e_4^{\otimes 2d}) R_{\knot}$, detected by universal diagonal meridional representations into $B := \F_\ell[u_{r,a}^{\pm 1}, w_{r,a}^{\pm 1}]$, and $j_{\mathbf{p}} \rho_{\mathbf{p}}(e_4^{\otimes 2d}) = \mathrm{forget}(z_{\mathbf{p}})$.
+
+\emph{Step 1: Packet restriction at twist zero.} Define packets on $Y_{\Heeg} = \bigsqcup_{r,a} (S^1 \times \Sigma_{r,a})$ (and on the $2d$ open pages) using width-zero indices at all $4d$ surgery circles with the $8d$ cones $\operatorname{cone}(T-2), \operatorname{cone}(\Delta-1)$ placed on disjoint parallels beside each collar (\cite[\S7.4]{M}). In the proof of~\cite[Lemma~7.4, pp.~30--34]{M}, the sole place where $H_2 = 0$ was used was to conclude that every contributing tangle class on $Y_{\Heeg}$ lies in $\ker(H_1(Y_{\Heeg}) \to H_1(H_{\Heeg}) \oplus H_1(B_{\Heeg})) = 0$ so that signed intersections with all test tori vanish. For $X^{(d),\circ}_*$, Lemma~\ref{lem:decoupling} proves this exact vanishing~\eqref{eq:mv-zero} unconditionally! Every remaining step of~\cite[Lemma~7.4]{M}---single-sweep comparisons, belt compressions inside each $E(K(1))_{r,a}$ killing the $4d$ nullhomotopic surgery circles, Verdier-quotient elimination of positive width, iterated colocalization to the $8d$ cones, and local unipotence of each Dehn twist on packet morphisms (including disk-filling arrows)---is local to the $2d$ Heegaard pages and applies verbatim. Hence at twist zero, inclusion of packets induces equivalences onto $P(X^{(d)}_*)^{\un}$ and $P_{(1,\dots,1)}$, and every twist acts locally unipotently on packet morphism cohomology.
+
+\emph{Step 2: Transfer of the vanishing vacuum.} Put $E(H_n) := (\prod_n H_n) / (\bigoplus_n H_n)$. By~\eqref{eq:val-inf}, every twist exponent $m_{n,r,a}$ and $-4m_{n,r,a}$ has $\ell$-adic valuation tending to $\infty$, so the finite-word minimal-model transfer of~\cite[Proposition~7.5, pp.~34--36]{M} produces the commutative square
+\begin{equation}\label{eq:transfer-sq}
+\begin{array}{ccc}
+H^* P_{(1,\dots,1)} & \longrightarrow & E\bigl(H^* P_{\mathbf{p}_n}\bigr) \\[4pt]
+\Big\downarrow j_{(1,\dots,1)} & & \Big\downarrow E(j_{\mathbf{p}_n}) \\[4pt]
+H^* P(X^{(d)}_*)^{\un} & \longrightarrow & E\bigl(H^* P(X^{(d)}(\mathbf{p}_n))^{\un}\bigr).
+\end{array}
+\end{equation}
+Chase the exterior vacuum $1 \in H^{0,0} P_{(1,\dots,1)}$ around~\eqref{eq:transfer-sq}:
+\begin{itemize}
+\item \emph{Top then right:} Let $(v_n)$ represent the upper transfer of $1$. By the triangular-category naturality argument of~\cite[pp.~36--37]{M}, universal diagonal evaluation in $B$ gives $v_n \mapsto 1 \in B$ for all sufficiently large $n$, while localizing at $T-2$ at each of the $2d$ braid axes renders every packet representative contractible (since each packet contains $\operatorname{cone}(T-2)$) yet leaves every active factor ($\upsilon_{r,a} \ne 4$, where $(T-2)(T+2) = \upsilon_{r,a}-4$ is invertible) unchanged, forcing every component of $v_n$ with at least one active coordinate to vanish (\cite[p.~36]{M}). Faithfulness of $B$ on the simultaneous inactive factor gives $v_n = \rho_{\mathbf{p}_n}(e_4^{\otimes 2d})$ for all sufficiently large $n$, so $E(j_{\mathbf{p}_n})$ yields $\bigl(\mathrm{forget}(z_{\mathbf{p}_n})\bigr)$.
+\item \emph{Left then bottom:} By Lemma~\ref{lem:vac-vanish}(2), $j_{(1,\dots,1)}(1) = [\vac_{P_*}^{\un}] = 0 \in H^{0,0} P(X^{(d)}_*)^{\un}$, so the lower transfer sends it to $0$.
+\end{itemize}
+Commutativity of~\eqref{eq:transfer-sq} therefore forces $\mathrm{forget}(z_{\mathbf{p}_n}) = 0$ in $H^{0,0} P(X^{(d)}(\mathbf{p}_n))^{\un}_{\F_\ell}$ for all sufficiently large $n$. By Lemma~\ref{lem:forget-lift}(1), $\mathrm{forget} : P(X^{(d)}(\mathbf{p}_n)) \to P(X^{(d)}(\mathbf{p}_n))^{\un}$ is a direct-summand inclusion, hence injective on cohomology; thus $z_{\mathbf{p}_n} = 0$ in $H^{0,0} P(X^{(d)}(\mathbf{p}_n))_{\F_\ell}$. Applying the ball-filling map $F_{X^{(d)}(\mathbf{p}_n)}$ yields $\bar{z}_{\mathbf{p}_n} = 0$ in $H^{0,0} V(X^{(d)}(\mathbf{p}_n))_{\F_\ell}$, proving~\eqref{eq:z-vanish}.
+\end{proof}
+
+\subsection{Choice of prime sequence, oriented separation, and proof of Theorem~\texorpdfstring{\ref{thm:B}}{B}}
+
+\begin{construction}[The prime sequence $\{\mathbf{p}_i\}_{i \ge 1}$]\label{const:primes}
+Fix $d \ge 2$, the ground number field $k_0$ of Section~\ref{sec:matching}, and recall $N_{\tors}(d) = 2^{4d+1}$ from Proposition~\ref{prop:charges}(2).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Repeating the successive-choice Zariski-density argument of~\cite[Proposition~3.3]{X} across $2d$ active knot curves (noting that $\alpha^-_r = -2 - 4/((\tr \lambda_r)^2 - 4)$, where $\lambda_r$ is the preferred longitude of the knot on incoming bar $0_{r-1} 3_r$, is nonconstant on each curve by~\cite[eq.~(3.5) \& \S3.2]{X}, so pairwise distinctness of $\alpha^-_1, \dots, \alpha^-_d, 2$ is a nonempty Zariski-open condition on the product of the curves), fix $2d$ reference odd primes $p^*_{r,a} \ge 5$ ($1 \le r \le d$, $a \in \{0,1\}$) together with algebraic reference points $(\tilde{c}^*_r, \tilde{h}^*_r, C^*_r, H'^*_r)$ on the active character curves of the corresponding double-twist fillings $D(\pm 2 p^*_{r,a})$ (having finite twisting-circle eigenvalue orders $o_{r,a}$ coprime to $p^*_{r,a}$, as in~\cite[Proposition~3.3, p.~28]{X}) such that the $d$ second branch points $\alpha^-_r(p^*) = -2 - 4/(\tilde{h}^*_r((\tilde{c}^*_r)^2 - 4))$ ($1 \le r \le d$) are pairwise distinct and distinct from $2$.
+\item Fix a single odd prime $\ell$ satisfying:
+\begin{itemize}
+\item $\ell > N_{\tors}(d) = 2^{4d+1}$ and $\ell > [k_0^{\mathrm{nc}} : \Q]$ (where $k_0^{\mathrm{nc}}$ is the normal closure of the ground number field $k_0$);
+\item $\ell \notin \cB_*(d)$ (Lemma~\ref{lem:vac-vanish}(2)), and $\ell$ avoids the fixed finite bad-reduction sets of~\cite{F,X}, all prime divisors of $\prod_{r,a} o_{r,a}$, all primes dividing denominators of the algebraic numbers $\alpha^-_r(p^*)$ (ensuring $\ell$-integrality), and all rational primes lying below any prime ideal $\mathfrak{P}$ of a number field containing $\{\alpha^-_r(p^*)\}_{r=1}^d$ modulo which any two of $\alpha^-_1(p^*), \dots, \alpha^-_d(p^*), 2$ become congruent.
+\end{itemize}
+\item Inductively for $i = 1, 2, \dots$, choose $2d$ odd primes $p_{i,r,a} \ge 5$ ($1 \le r \le d$, $a \in \{0,1\}$), all distinct from $\ell$, from one another, and from all primes chosen for $i' < i$, satisfying
+\begin{equation}\label{eq:dirichlet}
+p_{i,r,a} \equiv p^*_{r,a} \pmod{o_{r,a}}, \qquad p_{i,r,a} \equiv 1 \pmod{\ell^i}.
+\end{equation}
+Since $\gcd(o_{r,a}, \ell) = 1$ and $\gcd(p^*_{r,a}, o_{r,a}) = 1$, Dirichlet's theorem supplies infinitely many primes at every step. (Because the active double-twist filling parameter is $n = \pm 2 p_{i,r,a}$ in~\cite[Proposition~3.3, p.~28]{X}, the first congruence gives $n \equiv \pm 2 p^*_{r,a} \pmod{o_{r,a}}$ for every order $o_{r,a}$, regardless of parity.)
+\item By~\cite[Proposition~3.3, p.~29]{X}, the first congruence places the auxiliary algebraic reference points in the nonempty Zariski-open locus where $\alpha^-_1, \dots, \alpha^-_d, 2$ are pairwise distinct modulo $\mathfrak{P} \mid \ell$, so the independent generic active knot characters on the branches through these reference points (over the Gauss valuation field at $\ell$) satisfy $\alpha^-_{i,r} \ne \alpha^-_{i,r'}$ ($r \ne r'$) and $\alpha^-_{i,r} \ne 2$ both over the residue field $\kappa$ and in characteristic zero; hence for each $i \ge 1$ the resulting smooth locus $M_+^{(d),\sm}$ is globally geometrically integral by Proposition~\ref{prop:Mplus}(2a). Since $\ell$ is odd, $v_\ell((p_{i,r,a}-1)/2) = v_\ell(p_{i,r,a}-1) \ge i \to \infty$; discard the finite initial segment $i < i_0$ required by Proposition~\ref{prop:modl-vanish}, and reindex the remaining tail of both tuples and manifolds as $\mathbf{p}_1, \mathbf{p}_2, \dots$ and $X^{(d)}_1, X^{(d)}_2, \dots$ (with $X^{(d)}_i := X^{(d)}(\mathbf{p}_i)$).
+\end{enumerate}
+\end{construction}
+
+\begin{theorem}[Oriented separation of $\{X^{(d)}_i\}_{i \ge 1}$]\label{thm:oriented-sep}
+For every $d \ge 2$ and every $i \ne j$, there is no orientation-preserving diffeomorphism $X^{(d)}_i \xrightarrow{\;\sim\;} X^{(d)}_j$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that there exists an orientation-preserving diffeomorphism $\phi : X \xrightarrow{\;\sim\;} Y$ with donor $X := X^{(d)}_i$ and recipient $Y := X^{(d)}_j$ ($i \ne j$). By~\cite[Proposition~3.3(2)]{X} (applied to the $2d$ active curves of $Y$), the characteristic-zero field $k$ of definition of the recipient's active knot data lies in a finite tower of quadratic extensions of a purely transcendental extension of $k_0(\zeta_q : q \in \mathbf{p}_j)$ and carries a discrete valuation ring $\cO \subset k$ ($\Frac(\cO) = k$, residue field $\kappa$ of characteristic $\ell$) with good reduction at $\ell$, while the free matching parameters $(x, U_1, \dots, U_d)$ remain generic over $k$ (as in Proposition~\ref{prop:Mplus} and~\cite[\S5.1]{M}), with the remaining matching coordinates $(y_r, Z_r)$ and peripheral diagonalization bases likewise defined in a finite tower of quadratic extensions of a purely transcendental extension of $k$. By~\cite[Theorem~1.1(4) \& Proposition~3.5]{F}, $\phi$ induces equivalences $\phi_* : V_I(X) \xrightarrow{\;\sim\;} V_I(Y)$ simultaneously in one color, for every finite nonempty set $I$ of separated colors ($|I| \le N_{\tors}(d)+3$), on the separated lattice, and over the good-reduction discrete valuation ring $\cO$ at $\ell$. Put $\Omega := \{\pm 1\}^d$ and $N := N_{\tors}(d) = 2^{4d+1}$.
+
+\emph{Step 1: Collision moments via~\cite[Lemma~5.1]{M}.} Fix $\omega \in \Omega$. For $0 \le n \le N+3$ and $f_1, \dots, f_n \in \cA_{\mathbf{p}_i, \overline{k}} = \Fun(D_{\mathbf{p}_i}, \overline{k})$, apply $\phi_*$ to the closed horizontal donor class $\bar{w}_{\mathbf{p}_i}(f_1, \dots, f_n) \in H^{0,0} V_n(X)$ of Proposition~\ref{prop:donor-classes}, map into the rooted recipient sewing $W^\circ_n(Y)$ of Proposition~\ref{prop:charges}, retain the summand of charge $(c_1, \dots, c_n) \in (\Gamma^{(d)})^n$, collide all $n$ colors to one color, average over one-color root signs, project to charge zero, and evaluate the profile at $\omega$ via Theorem~\ref{thm:sewing}(2) (cf.~\cite[Theorem~15.2(3)]{X}). Denote the resulting scalar by $M_n(f_1,\dots,f_n; c_1,\dots,c_n) \in \overline{k}$ ($M_0 = 1$).
+
+Let $U$ be the diagonalizable group over $\overline{k}$ with character group $\Gamma^{(d)}$ (so $|\pi_0(U)| = |\Gamma^{(d)}_{\tors}| = N$), and set
+\[
+F_n(f_1,\dots,f_n)(t_1,\dots,t_n) := \sum_{c_1,\dots,c_n \in \Gamma^{(d)}} M_n(f_1,\dots,f_n; c_1,\dots,c_n) \prod_{s=1}^n t_s^{c_s} \in \overline{k}[U^n].
+\]
+By Proposition~\ref{prop:charges}(3)--(4), Theorem~\ref{thm:sewing}(2), and Proposition~\ref{prop:donor-classes}(1)--(3) (together with~\cite[Lemma~3.7]{F} and~\cite[p.~15]{M}), the maps $\{F_n\}_{0 \le n \le N+3}$ are permutation-equivariant, omit variables for unit inputs, multiply inputs on every diagonal $t_s = t_{s'}$ (by additivity of arbitrary charges under collision), and have constant coefficient (obtained by projecting to charge zero in each initial color before collision) equal to the diagonal restriction of the lattice profile, which factors as $\prod_{s=1}^n M_1(f_s;0)$ by $\tau=0$ specialization. Therefore~\cite[Lemma~5.1]{M} applies verbatim, giving for every $a \in D_{\mathbf{p}_i}$,
+\[
+m_a := N \cdot M_1(1_a; 0) \in \{0, 1, \dots, N\}, \qquad \sum_{a \in D_{\mathbf{p}_i}} m_a = N \cdot M_1(1;0) = N.
+\]
+
+\emph{Step 2: Galois orbits force $M_1(1_{a_0}; 0) = 1$.} Since the one-color profile map of Theorem~\ref{thm:sewing}(2) is defined over $k$ and Galois-equivariant over $\overline{k}$ (fixing each $\omega \in \Omega$) while $\Gal(\overline{k}/k)$ permutes the indicators $1_a$, the integer $m_a$ is constant on each $\Gal(\overline{k}/k)$-orbit.
+
+Take any active tuple $a \in D_{\mathbf{p}_i} \setminus \{a_0\}$. Some coordinate of $a$ equals $2 + \zeta_p^s + \zeta_p^{-s}$ ($1 \le s \le (p-1)/2$) for a donor prime $p \in \mathbf{p}_i$, which generates $\Q(\zeta_p + \zeta_p^{-1})$ of degree $(p-1)/2$ over $\Q$, ramified solely at $p$. Because $\mathbf{p}_i \cap \mathbf{p}_j = \emptyset$, $\Q(\zeta_q : q \in \mathbf{p}_j)$ is unramified at $p$ and hence linearly disjoint from $\Q(\zeta_p + \zeta_p^{-1})$. Adjoining $k_0$ (whose normal closure has degree $< \ell$), purely transcendental variables, and a finite tower of quadratic extensions (with $\ell$ odd) preserves the $\ell$-part of the degree. By~\eqref{eq:dirichlet}, $p \equiv 1 \pmod{\ell^i}$, so
+\[
+|\Gal(\overline{k}/k) \cdot a| = [k(a) : k] \ge \ell^i \ge \ell > N \qquad \text{for every } a \ne a_0.
+\]
+Since $m_a \in \Z_{\ge 0}$ is constant on orbits and $\sum_{a \in D_{\mathbf{p}_i}} m_a = N < \ell$, every active tuple $a \ne a_0$ satisfies $m_a = 0$. Hence $m_{a_0} = N$, and $\lambda_\omega := M_1(1_{a_0}; 0) = 1$ for every $\omega \in \Omega$.
+
+\emph{Step 3: Integral comparison and contradiction modulo $\ell$.} Let $z \in H^{0,0} W^{\fin}_{\cO}(Y)$ be the image of the integral one-color class $\phi_*(\bar{z}_{\mathbf{p}_i})$ of Proposition~\ref{prop:donor-classes}(4). Because $\bar{z}_{\mathbf{p}_i}$ is horizontal by Proposition~\ref{prop:donor-classes}(1) and both $\phi_*$ and $V(Y) \to W^{\fin}(Y)$ intertwine $\partial$, the generic fiber of $z$ is already horizontal ($\partial z = 0$) in $H^{0,0}(W^{\fin}_{\cO}(Y) \otimes_{\cO} k)$, and in the characteristic-zero localized profile space $H^{0,0} W^{\fin}_k(Y)$ of Step~1 it has profile coordinate $\lambda_\omega = 1$ at every $\omega \in \Omega$, hence equals $\sum_{\omega \in \Omega} e_\omega = \vac_k$. By Theorem~\ref{thm:sewing}(2), enlarging the ordinary localization (from the $\cO$-integral denominator set of $W^{\fin}_{\cO}(Y)$ to the characteristic-zero localization of Step~1) is injective on horizontal bidegree-$(0,0)$ classes, so $z = \vac$ already in $H^{0,0}(W^{\fin}_{\cO}(Y) \otimes_{\cO} k)$. Because $H_\delta^0 W^{\fin}_{\cO}(Y)$ is torsion-free (Theorem~\ref{thm:sewing}(2)), equality holds over $\cO$: $z = \vac_{\cO}$. Reducing modulo the maximal ideal of $\cO$ sends $z$ to the surviving vacuum $\vac_\kappa \ne 0$ in $H^{0,0} W^{\fin}_\kappa(Y)$.
+
+On the other hand, by Proposition~\ref{prop:modl-vanish} (and the exclusion of $i < i_0$ in Construction~\ref{const:primes}), $\bar{z}_{\mathbf{p}_i} = 0$ in $H^{0,0} V(X)_\kappa$, so compatibility with base change and $\phi_*$ sends $z$ to $0$ in $H^{0,0} W^{\fin}_\kappa(Y)$. Thus $0 = \vac_\kappa \ne 0$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Unoriented separation and countability; proof of Theorem~\ref{thm:B}]\label{thm:B-proof}
+For every integer $d \ge 2$, the sequence $\{X^{(d)}_i\}_{i \ge 1}$ of Construction~\ref{const:primes} contains an infinite subsequence $\{M^{(d)}_m\}_{m \ge 1}$ of closed oriented smooth $4$-manifolds homeomorphic to $\#^{d-1}(S^2 \times S^2)$ that are pairwise nondiffeomorphic even after forgetting orientations, each satisfying all conclusions of Theorem~\ref{thm:A}. Moreover, the total number of smoothings of $\#^{d-1}(S^2 \times S^2)$ up to diffeomorphism is countably infinite.
+\end{theorem}
+
+\begin{proof}
+Every $X^{(d)}_i$ ($i \ge 1$) is homeomorphic to $\#^{d-1}(S^2 \times S^2)$ by Theorem~\ref{thm:freedman} and satisfies all conclusions of Theorem~\ref{thm:A} (for either orientation in part~(2), as $-(S^2 \times S^2) \cong_{\mathrm{diff}} S^2 \times S^2$). Define an equivalence relation $\sim$ on $\Z_{\ge 1}$ by $i \sim j$ if $X^{(d)}_i$ and $X^{(d)}_j$ are diffeomorphic via an arbitrary (possibly orientation-reversing) diffeomorphism. Every $\sim$-equivalence class has cardinality at most $2$: indeed, if $i, j, k$ lie in the same class with $j \ne i$ and $k \ne i$, then by Theorem~\ref{thm:oriented-sep} there must exist orientation-reversing diffeomorphisms $X^{(d)}_j \xrightarrow{\sim} X^{(d)}_i$ and $X^{(d)}_k \xrightarrow{\sim} X^{(d)}_i$; composing the first with the inverse of the second yields an orientation-preserving diffeomorphism $X^{(d)}_j \xrightarrow{\sim} X^{(d)}_k$, forcing $j = k$ by Theorem~\ref{thm:oriented-sep}.
+
+Choosing one representative from each $\sim$-equivalence class produces an infinite subsequence $\{M^{(d)}_m\}_{m \ge 1}$ pairwise nondiffeomorphic even up to unoriented diffeomorphism. Finally, every compact smooth $4$-manifold admits a finite handle decomposition; at each handle attachment, the space of smooth embeddings of the compact attaching region into the preceding boundary is second-countable in the $C^\infty$ topology with open isotopy classes, and isotopic attachments yield diffeomorphic manifolds, giving at most countably many diffeomorphism types of compact smooth $4$-manifolds in total (cf.~\cite[Corollary~2.1]{M}).
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{MWW22}
+
+\bibitem[AS68]{AS68}
+M.~F.~Atiyah and I.~M.~Singer,
+\emph{The index of elliptic operators: III},
+Ann.\ of Math.\ (2) \textbf{87} (1968), 546--604.
+
+\bibitem[Fre82]{Fre82}
+M.~H.~Freedman,
+\emph{The topology of four-dimensional manifolds},
+J.\ Differential Geom.\ \textbf{17} (1982), 357--453.
+
+\bibitem[Kir97]{Kir97}
+R.~C.~Kirby (ed.),
+\emph{Problems in low-dimensional topology},
+in \emph{Geometric Topology (Athens, GA, 1993)}, AMS/IP Stud.\ Adv.\ Math., vol.~2.2, Amer.\ Math.\ Soc., Providence, RI, 1997, pp.~35--473.
+
+\bibitem[MN22]{MN22}
+C.~Manolescu and I.~Neithalath,
+\emph{Skein lasagna modules for $2$-handlebodies},
+J.\ Reine Angew.\ Math.\ \textbf{788} (2022), 37--76.
+
+\bibitem[MWW22]{MWW22}
+S.~Morrison, K.~Walker, and P.~Wedrich,
+\emph{Invariants of $4$-manifolds from Khovanov--Rozansky link homology},
+Geom.\ Topol.\ \textbf{26} (2022), 3367--3420.
+
+\bibitem[F]{F}
+OpenAI,
+\emph{Gluing, sweep operators and skein width in dimension four},
+companion manuscript, December 4, 2026.
+
+\bibitem[X]{X}
+OpenAI,
+\emph{Exotic four-spheres detected by Khovanov homology},
+companion manuscript, December 4, 2026.
+
+\bibitem[M]{M}
+OpenAI,
+\emph{The connected-sum monoid of smooth homotopy four-spheres},
+companion manuscript, December 4, 2026.
+
+\bibitem[RW24]{RW24}
+Q.~Ren and M.~Willis,
+\emph{Khovanov homology and exotic $4$-manifolds},
+\texttt{arXiv:2402.10452v3} (2025).
+
+\bibitem[SZ24]{SZ24}
+I.~A.~Sullivan and M.~Zhang,
+\emph{Kirby belts, categorified projectors, and the skein lasagna module of $S^2 \times S^2$},
+\texttt{arXiv:2402.01081v3} (2024).
+
+\bibitem[Wall64]{Wall64}
+C.~T.~C.~Wall,
+\emph{On simply-connected $4$-manifolds},
+J.\ London Math.\ Soc.\ \textbf{39} (1964), 141--149.
+
+\end{thebibliography}
+
+\end{document}
